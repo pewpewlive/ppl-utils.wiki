@@ -1,0 +1,299 @@
+### PRINTING EXAMPLE
+```lua
+print("Hello world!")
+```
+Output: 
+`Hello World!`
+```lua
+print(2+3)
+```
+Output: 
+`5`
+```lua
+print("2+3")
+```
+Output: 
+`2+3`
+
+Anything in quotation marks `" "` or `' '` is a string. Printing a string will output exactly what you type! Anything not inside of quotation marks are registered as numbers, variables, or mathematics!
+
+
+
+### VARIABLES EXAMPLE
+```lua
+my_variable = 5
+print(my_variable)
+```
+Output: 
+`5`
+```lua
+x = 2
+y = 10
+print(x+y)
+```
+Output: 
+`12`
+```lua
+x = 2
+y = 10
+print("x+y")
+```
+Output:
+`x+y`
+```lua
+some_text = "this is cool"
+print(some_text)
+```
+Output: 
+`this is cool`
+
+Variables can be assigned practically any value! You can store them as numbers, strings, and more!
+
+
+### IF STATEMENT EXAMPLE
+```lua
+x = 6
+if x > 5 then
+  print("Greater than 5!")
+end
+```
+Output:
+`Greater than 5!`
+```lua
+a = true
+b = false
+
+if a then
+  print("True")
+end
+
+if a and b then
+  print("True")
+else
+  print("False")
+end
+
+if a or b then
+  print("True")
+else
+  print("False")
+end
+
+if b then
+  print("True")
+end
+```
+Output:
+```
+True
+False
+True
+```
+```lua
+x = 5
+y = 5
+if x == y then
+  print("True")
+end
+```
+Output:
+`True`
+
+Variables can also be assigned boolean values, which are true and false! With "and" statements, both or all arguments need to be true to equal true in total! With "or" statements, only one needs to be true to equal true in total! Both or all need to be false to be false in total!
+
+
+
+### FOR LOOP EXAMPLE
+```lua
+for i = 1, 5 do
+  print("Hello!")
+end
+```
+The following output is repeated 5 times:
+`Hello!`
+```lua
+for i = 1, 10 do
+  print(i)
+end
+```
+Output:
+```
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+```
+```lua
+for i = 1, 10, 2 do
+  print(i)
+end
+```
+Output:
+```
+1
+3
+5
+7
+9
+```
+```lua
+for i = 0, -10, -1 do
+   print(i)
+end
+```
+Output:
+```
+0
+-1
+-2
+-3
+-4
+-5
+-6
+-7
+-8
+-9
+-10
+```
+```lua
+local loopcount = 25
+for i = 1, loopcount do
+  print("Loop!")
+end
+```
+The following output is repeated 25 times:
+`Loop!`
+
+For loops are useful for running the same code multiple times! The first line of the for loop has the syntax for i = Index, End Value, Increments. You set i as your starting value, separate with a comma, set your end value, and you can optionally set your increment as your third value. Don't forget the "do"!
+
+
+
+NESTED FOR LOOP EXAMPLE
+```lua
+for i = 1, 5 do
+  print("This is the outer loop!")
+  for j = 1, 3 do
+    print("This is the inner loop!")
+  end
+end
+```
+The following output is repeated 5 times:
+```
+This is the outer loop!
+This is the inner loop!
+This is the inner loop!
+This is the inner loop!
+```
+```lua
+local swim_laps = 10
+local paddles = 5
+for i = 1, swim_laps do
+  print("Lap : "..i)
+  for j = 1, paddles do
+    print("Paddle : "..j)
+  end
+end
+```
+Output:
+```
+Lap : 1
+Paddle : 1
+Paddle : 2
+```
+...etc.
+```lua
+for i = 1, 5 do
+  for i = 1, 2 do
+    print("This is fine!")
+  end
+end
+```
+The following output is repeated 10 times:
+`This is fine!`
+
+You are allowed to put for loops inside of other for loops! In if you put a for loop that repeats 3 times inside of a for loop that repeats 5 times, that inner loop runs 15 times total! With for loops, you can use any variable as your index! And with nested for loops, it is good practice to use different variables, like using i and j instead of using i twice.
+
+### WHILE LOOP EXAMPLE
+```lua
+local x = 3
+while x > 0 do
+  print(x)
+  x = x - 1
+end
+```
+Output:
+```
+3
+2
+1
+```
+```lua
+local x = 3
+local y = 4
+while x > 0 and y > 0 do
+  print(x,y)
+  x = x - 1
+  y = y - 1
+end
+```
+Output:
+```
+3 4
+2 3
+1 2
+```
+```lua
+while true do
+  print("Hello!")
+end
+```
+The following output is repeated indefinitely:
+`Hello!`
+
+A while loop is very similar to a for loop, except you can think of it as an if statement and for loop combined! The while loop runs while the conditions are true. So for a while true do loop, the loop runs forever! Be careful when making a while true do loop!
+
+### BREAK LOOPS EXAMPLE
+```lua
+while true do
+  print("loop!")
+  break
+end
+```
+The above loop will only run once. Output:
+`loop!`
+loop!
+```lua
+x = 0
+while true do
+  print("loop!")
+  x = x + 1
+  if x >=2 then
+    break
+  end
+end
+```
+The above loop will run 2 times. Output:
+```
+loop!
+loop!
+```
+```lua
+for i = 1, 10 do
+  print(i)
+  if i >= 3 then
+    break
+  end
+end
+```
+Output:
+```
+1
+2
+3
+```
