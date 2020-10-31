@@ -1,3 +1,6 @@
+# Beginner Lua Tutorial
+[https://repl.it/languages/lua](https://repl.it/languages/lua) can be used to try Lua in the browser.
+
 ### PRINTING EXAMPLE
 ```lua
 print("Hello world!")
