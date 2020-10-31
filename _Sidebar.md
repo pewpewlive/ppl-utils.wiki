@@ -1,6 +1,6 @@
 [**HOME**](Home)
 
-Programming Guides
+Lua Programming Guides
 - [[Beginner]]
 - [[Intermediate]]
 - [[Advanced]]
