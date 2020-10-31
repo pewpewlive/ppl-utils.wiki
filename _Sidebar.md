@@ -2,8 +2,6 @@
 
 Lua Programming Guides
 - [[Beginner]]
-- [[Intermediate]]
-- [[Advanced]]
 
 Other
 - [Documentation](https://jyaif.github.io/ppl-utils/)
