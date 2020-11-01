@@ -4,7 +4,7 @@ Lua Programming Guides
 - [[Beginner]]
 
 API
-- [Types](../API_types)
+- [Types](API_types)
 
 Other
 - [Documentation](https://jyaif.github.io/ppl-utils/)
