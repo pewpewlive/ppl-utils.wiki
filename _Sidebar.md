@@ -6,6 +6,7 @@ Lua Programming Guides
 API
 - [Types](API_types)
 - [Meshes](API_meshes)
+- [Sounds](API_sounds)
 
 Other
 - [Documentation](https://jyaif.github.io/ppl-utils/)
