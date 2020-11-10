@@ -177,7 +177,7 @@ For loops are useful for running the same code multiple times! The first line of
 
 
 
-NESTED FOR LOOP EXAMPLE
+### NESTED FOR LOOP EXAMPLE
 ```lua
 for i = 1, 5 do
   print("This is the outer loop!")
@@ -270,7 +270,6 @@ end
 ```
 The above loop will only run once. Output:
 `loop!`
-loop!
 ```lua
 x = 0
 while true do
@@ -300,3 +299,106 @@ Output:
 2
 3
 ```
+Using `break` is very useful! The purpose for `break` is to stop a loop from running! So using `break` in a for or while loop will ultimately terminate it!
+
+### TABLES EXAMPLE
+```lua
+local myTable = {1,5,3}
+
+print(myTable[1])
+print(myTable[2])
+print(myTable[3])
+```
+Output:
+```
+1
+5
+3
+```
+```lua
+local names = {
+  "Bob", 
+  "Moses",
+  "Joe"
+}
+for i = 1, #names do
+  print(names[i])
+end
+
+names[4] = "Dawn"
+print(names[4])
+table.insert(names,"Rambo")
+print(names[5])
+```
+Output:
+```
+Bob
+Moses
+Joe
+Dawn
+Rambo
+```
+```lua
+local person = {
+  health = 100,
+  speed = 20,
+  isAwesome = true,
+  name = "John"
+}
+print("This person's health is "..person.health)
+print("This person's health is "..person["health"])
+print("This person's speed is "..person.speed)
+print("This person is awesome. "..person.isAwesome)
+print("This person's name is "..person.name)
+print("This person's name is "..person["name"])
+
+person.home = "USA"
+person["money"] = 250
+
+print("This person's home is "..person.home)
+print("This person has "..person["money"].." dollars!")
+
+```
+Output:
+```
+This person's health is 100
+This person's health is 100
+This person's speed is 20
+This person is awesome. true
+This person's name is John
+This person's name is John
+This person's home is USA
+This person has 250 dollars!
+```
+Tables are very good for storing lots of information. You can even put things inside of tables after the table is made! Done with table.insert(TableName, data) or you add things with table[n] = data. And remember, the table doesn't have to be defined on the same line! The brackets {} can be on separate lines to make it easier to read!
+
+### FOR I, V IN PAIRS LOOP EXAMPLE
+```lua
+local numbers = {3, 4, 99, 202, -3}
+
+for i, v in pairs(numbers) do
+  print(i, v)
+end
+```
+Output:
+```
+1 3
+2 4
+3 99
+4 202
+5 -3
+```
+```lua
+local names = {"Jack", "Mike", "Melinda", "Stacy"}
+
+for index, person in pairs(names) do
+print("Person "..index.." is "..person)
+```
+Output:
+```
+Person 1 is Jack
+Person 2 is Mike
+Person 3 is Melinda
+Person 4 is Stacy
+```
+For i, v in pairs loops are a useful kind of for loop! They basically go through a list and use the data stored in the table. The variable i is the index or position of the table where the data is stored. The variable v is the value of the data. Inside of pairs() is the table you want to use: pairs(TableName). The variables don't have to be named "i" and "v", they can be named whatever you want!
