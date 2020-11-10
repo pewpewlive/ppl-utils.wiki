@@ -1,6 +1,8 @@
 # Beginner Lua Tutorial
 [https://repl.it/languages/lua](https://repl.it/languages/lua) can be used to try Lua in the browser.
 
+These examples are more for review, rather than learning! If you see something here that you don't understand, continue to watch Lua tutorials on youtube! 
+
 ### PRINTING EXAMPLE
 ```lua
 print("Hello world!")
@@ -300,6 +302,53 @@ Output:
 3
 ```
 Using `break` is very useful! The purpose for `break` is to stop a loop from running! So using `break` in a for or while loop will ultimately terminate it!
+
+### FUNCTIONS EXAMPLE
+```lua
+local function myFunction()
+  local x = 4
+  local y = 2
+  print(x + y)
+end
+
+myFunction()
+```
+Output:
+```
+6
+```
+```lua
+local function AddNum(num1, num2)
+  print(num1 + num2)
+end
+
+AddNum(99,121)
+AddNum(44,33)
+```
+Output:
+```
+220
+77
+```
+```lua
+local function Cubed(number)
+  newNumber = number*number*number
+  return newNumber
+end
+
+local x = Cubed(2)
+local y = Cubed(3)
+
+print(x,y)
+
+local a = Cubed(10)
+```
+Output:
+```
+8 27
+1000
+```
+Functions are good for reducing the amount of code you have to write. If you have a piece of code you are going to use over and over with slightly different values, then make that piece of code a function! You can give functions **parameters** which is the num1 and num2 in myFunction(num1, num2). When you use the function later in your code, don't forget to fill in the parentheses! You can also use `return` to essentially turn a function into a value.
 
 ### TABLES EXAMPLE
 ```lua
