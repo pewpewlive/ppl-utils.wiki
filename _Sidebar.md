@@ -3,10 +3,12 @@
 Lua Programming Guides
 - [[Beginner]]
 
-API
+File formats
 - [Manifest files](API_manifest)
 - [Mesh files](API_meshes)
 - [Sound files](API_sounds)
+
+API
 - [Types](API_types)
 - [pewpew Library](API_pewpew_lib)
 - [fmath Library](API_fmath_lib)
