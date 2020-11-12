@@ -2,19 +2,21 @@ This community-maintained wiki holds the resources useful for creating custom le
 
 Levels are created by writing Lua code. If you are new to programming or new to Lua, a good first step is to start with the [[Beginner]] guide.
 
-# Overview
+If you are familiar with programming, a good approach would be to first look at the examples and then come back to the wiki to get more in-depth information.
+
+# Level structure
 
 A level is a directory that contains a [manifest](../API_manifest) and Lua files. The Lua files fall in three categories:
 * Files that describes [graphics](../API_meshes).
 * Files that describe [sounds](../API_sounds).
 * Files that describe the behavior of the level.
 
-## Recommended Lua Style guide
+# Recommended Lua Style guide
 
 When writing code, it is recommended to follow [LuaRocks's style guide], but using 2 space
 indentation to be consistent with the rest of PewPew's codebase.
 
-## Publishing process
+# Publishing process
 
 Once you've created a level and that you've thoroughly tested it, tell JF about it on the [Discord chat room] and he will review the level and afterwards publish it.
 A more automatic process may be set in place later, depending on the demand.
