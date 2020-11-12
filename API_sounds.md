@@ -1,4 +1,4 @@
-# Sounds
+# Sound files
 
 Example of a file that defines a single sound:
 ```lua
