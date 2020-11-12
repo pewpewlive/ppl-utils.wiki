@@ -2,6 +2,13 @@ This community-maintained wiki holds the resources useful for creating custom le
 
 Levels are created by writing Lua code. If you are new to programming or new to Lua, a good first step is to start with the [[Beginner]] guide.
 
+# Overview
+
+A level is a directory that contains a [manifest](../API_manifest) and Lua files. The Lua files fall in three categories:
+* Files that describes [graphics](../API_meshes).
+* Files that describe [sounds](../API_sounds).
+* Files that describe the behavior of the level.
+
 ## Recommended Lua Style guide
 
 When writing code, it is recommended to follow [LuaRocks's style guide], but using 2 space
