@@ -11,3 +11,6 @@ indentation to be consistent with the rest of PewPew's codebase.
 
 Once you've created a level and that you've thoroughly tested it, tell JF about it on the [Discord chat room] and he will review the level and afterwards publish it.
 A more automatic process may be set in place later, depending on the demand.
+
+[LuaRocks's style guide]: https://github.com/luarocks/lua-style-guide
+[Discord chat room]: https://discord.gg/YvGd2pF
