@@ -6,9 +6,9 @@ If you are familiar with programming, a good approach would be to first look at 
 
 # Level structure
 
-A level is a directory that contains a [manifest](../API_manifest) and Lua files. The Lua files fall in three categories:
-* Files that describes [graphics](../API_meshes).
-* Files that describe [sounds](../API_sounds).
+A level is a directory that contains a [manifest](API_manifest) and Lua files. The Lua files fall in three categories:
+* Files that describes [graphics](API_meshes).
+* Files that describe [sounds](API_sounds).
 * Files that describe the behavior of the level.
 
 # Recommended Lua Style guide
