@@ -3,7 +3,7 @@
 Lua Programming Guides
 - [[Beginner]]
 
-File formats
+Files
 - [Manifest files](API_manifest)
 - [Mesh files](API_meshes)
 - [Sound files](API_sounds)
