@@ -342,6 +342,7 @@ local y = Cubed(3)
 print(x,y)
 
 local a = Cubed(10)
+print(a)
 ```
 Output:
 ```
