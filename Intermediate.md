@@ -142,4 +142,20 @@ You can look at it and kind of get a sense of what's going on, but I will brief 
 
 You are done! You can run your level!
 
-**Ready to take it out for a spin? Good! Remember that `.exe` I mentioned some time back? Yeah, we need that. Head back to the screen below
+**Ready to take it out for a spin? Good! Remember that `.exe` I mentioned some time back? Yeah, we need that. Head back to the screen below.**
+
+![](https://i.imgur.com/CrvXuXT.png)
+
+You need to run the ppl-utils file. It will open a window, and your computer will warn you about this file. Go ahead and run the file anyway, and you will be able to try out your level! You should get something like below:
+
+![](https://i.imgur.com/0GVpONe.png)
+
+**Your levels are being run! Now you need to go to the website that the screen above is telling you!** The website to run your levels is http://localhost:9000/pewpew.html
+
+You should get a screen like this:
+
+![](https://i.imgur.com/Diaobu9.png)
+
+**As you can see, the manifest dictated what name my level would show as.**
+
+My tutorial world as at the top of the page, called "Tutorial World". As it should, as that is what I put in the manifest above. You will need to find your level in the list of levels. And there you go! You go into your level and give it a whirl!
