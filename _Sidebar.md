@@ -3,6 +3,7 @@
 Lua Programming Guides
 - [[Beginner]]
 - [[Intermediate]]
+- [[Advanced]]
 
 Files
 - [Manifest files](API_manifest)
