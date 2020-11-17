@@ -5,7 +5,7 @@ Lua Programming Guides
 - [[Intermediate]]
 - [[Advanced]]
 
-Files
+Files information
 - [Manifest files](API_manifest)
 - [Mesh files](API_meshes)
 - [Sound files](API_sounds)
