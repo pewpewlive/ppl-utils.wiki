@@ -33,11 +33,11 @@ local f = 1.4096fx -- Not ok! The decimal part must be less than 4096
 ```
 
 ## EntityId
-Stores an opaque identifier to a specific entity.
+An integer that identifies an entity. EntityIds are guaranteed to be unique: they are not reused for the duration of a game.
 
 ## String
 Stores a sequence of characters.
 Typically used to hold text and file paths. The API only accepts strings less than 1000 bytes long.
 
 ## float
-Stores floating point numbers. Because they make determinism hard to guaranteee, floats must only be used in lua scripts that define meshes or sounds. Although it is still technically possible to use floats in game scripts, they will eventually be forbidden.
+Stores floating point numbers. Because they make determinism hard to guarantee, floats must only be used in Lua scripts that define meshes or sounds. Although it is still technically possible to use floats in game scripts, they will eventually be forbidden.
