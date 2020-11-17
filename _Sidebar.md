@@ -15,5 +15,5 @@ API
 - [fmath Library](API_fmath_lib)
 
 Other
-- [Miscellaneous](Miscellaneous)
 - [#technical-discuss on Discord](https://discord.gg/YvGd2pF)
+- [Miscellaneous trivia](Miscellaneous)
