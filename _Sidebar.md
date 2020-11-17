@@ -16,4 +16,4 @@ API
 
 Other
 - [Miscellaneous](Miscellaneous)
-- [Discord](https://discord.gg/YvGd2pF)
+- [Discord's #technical-discuss](https://discord.gg/YvGd2pF)
