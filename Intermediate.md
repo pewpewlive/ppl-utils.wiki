@@ -39,3 +39,13 @@ So `sqrt(FixedPoint x)` would be typed in your code as `fmath.sqrt(FixedPoint x)
 ...For the most part. See, you write a normal number as `n`, and fixed point numbers are written as `nfx`. Fixed point numbers are put in the code by putting `fx` after your number! So you have numbers like `1, 2, 3`. But in fixed point numbers, they would be `1fx, 2fx, 3fx`. And so on!
 
 Another main difference I should note is their decimals! It's a little strange, and I won't go into too much detail, but `2.6fx` does not exist. The number `2.5` is written as `2.2048fx`. It's strange, I know! And there is a specific and good reason for this! But for now, don't worry too much about decimals. If you need to use a number that isn't a full number, stick with fractions! Like instead of writing `2.2048fx`, write `5fx/2fx`! See? Much better! **Just remember that these fixed point numbers are mostly used for location and size!** In later examples we will see exactly how they are used!
+
+### PEWPEW LIVE API - ENUMS
+
+**The last main part that I need to cover is the Enums section of the API**
+
+![PewPew Live API Enums](https://i.imgur.com/6iA5ayl.png)
+
+So what is an `Enum`? `Enum` stands for *Enumerator*, and is just a fancy way of talking about a list of items and properties. So here is the list of enemies and the properties of enemies, AKA the `Enums`, that a person can access and use. Again, you need to put `pewpew.` infront of these when you use them. A quick example of a reference to a specific enemy would be `pewpew.MotherShipType.THREE_CORNERS`. This piece of code references the pink triangles (motherships) that you see in Eskiv.
+
+**We will go into detail on how to use Enums in specific ways, but for now, that is the general briefing on how to read the PewPew Live API!**
