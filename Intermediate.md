@@ -34,7 +34,7 @@ These are more functions in PewPew Live, but slightly different. to use these fu
 
 So `sqrt(FixedPoint x)` would be typed in your code as `fmath.sqrt(FixedPoint x)`. Now, what exactly is `FixedPoint`?
 
-`FixedPoint` refers to a specific kind of **number** in PewPew levels. We just called them fixed point numbers. They are strange, but don't worry, you'll get the hang of them! You really only use fixed point numbers when dealing with location and size. But don't worry, fixed point numbers and normal numbers are the same!
+`FixedPoint` refers to a specific kind of **number** in PewPew levels. We just call them fixed point numbers. They are strange, but don't worry, you'll get the hang of them! You really only use fixed point numbers when dealing with location and size. But don't worry, fixed point numbers and normal numbers are the same!
 
 ...For the most part. See, you write a normal number as `n`, and fixed point numbers are written as `nfx`. Fixed point numbers are put in the code by putting `fx` after your number! So you have numbers like `1, 2, 3`. But in fixed point numbers, they would be `1fx, 2fx, 3fx`. And so on!
 
