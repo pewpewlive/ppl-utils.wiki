@@ -94,8 +94,8 @@ Look back into the PewPew API, there is a function that sets the map size. I'll 
 
 ```lua
 local level_height = 300fx
-local level_length = 400fx
-pewpew.set_level_size(level_length, level_height)
+local level_width = 400fx
+pewpew.set_level_size(level_width, level_height)
 ```
 And that's all there is to it! You have made a map! Remember, when using a PewPew function, you MUST put `pewpew.` in front, or it won't work! And we are dealing with location/size, so fixed point numbers must be used! And you don't need to set the sizes as variables, I just consider it good practice. It's also easier to reference the map sizes if they are variables. You could have written `pewpew.set_level_size(300fx, 400fx)`, but it's up to you.
 
