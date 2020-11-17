@@ -30,7 +30,7 @@ So you see, `print(String str)` would be typed in your code as `pewpew.print(Str
 
 ![PewPew Live API Fmath](https://i.imgur.com/S3KoZf8.png)
 
-These are more functions in PewPew Live, but slightly different. to use these functions, you MUST put `fmath.` infront of it!
+These are more functions in PewPew Live, but slightly different. To use these functions, you MUST put `fmath.` infront of it!
 
 So `sqrt(FixedPoint x)` would be typed in your code as `fmath.sqrt(FixedPoint x)`. Now, what exactly is `FixedPoint`?
 
