@@ -99,7 +99,7 @@ pewpew.set_level_size(level_length, level_height)
 ```
 And that's all there is to it! You have made a map! Remember, when using a PewPew function, you MUST put `pewpew.` in front, or it won't work! And we are dealing with location/size, so fixed point numbers must be used! And you don't need to set the sizes as variables, I just consider it good practice. It's also easier to reference the map sizes if they are variables. You could have written `pewpew.set_level_size(300fx, 400fx)`, but it's up to you.
 
-**Hold it!** Before you try out you're level, you need to spawn the player! This requires another handy function from the API. This one is `new_player_ship(FixedPoint x, FixedPoint y, int player_index)`. A player's spawn point is a matter of *location*, so fixed points are required!
+**Hold it!** Before you try out you're level, you need to spawn the player! This requires another handy function from the API. This one is `new_player_ship(FixedPoint x, FixedPoint y, int player_index)`. A player's spawn point is a matter of *location*, so fixed points are required! **Also notice how the index is not a fixed point number, but a normal number!** The index is not size or location, so using normal numbers is fine!
 
 ```lua
 pewpew.new_player_ship(100fx, 100fx, 0)
