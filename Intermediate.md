@@ -46,7 +46,7 @@ Another main difference I should note is their decimals! It's a little strange, 
 
 ![PewPew Live API Enums](https://i.imgur.com/6iA5ayl.png)
 
-So what is an `Enum`? `Enum` stands for *Enumerator*, and is just a fancy way of talking about a list of items and properties. So here is the list of enemies and the properties of enemies, AKA the `Enums`, that a person can access and use. Again, you need to put `pewpew.` infront of these when you use them. A quick example of a reference to a specific enemy would be `pewpew.MotherShiptype.THREE_CORNERS`. This piece of code references the pink triangles (motherships) that you see in Eskiv.
+So what is an `Enum`? `Enum` stands for *Enumerator*, and is just a fancy way of talking about a list of items and properties. So here is the list of enemies and the properties of enemies, AKA the `Enums`, that a person can access and use. Again, you need to put `pewpew.` infront of these when you use them. A quick example of a reference to a specific enemy would be `pewpew.MothershipType.THREE_CORNERS`. This piece of code references the pink triangles (motherships) that you see in Eskiv.
 
 **We will go into detail on how to use Enums in specific ways, but for now, that is the general briefing on how to read the PewPew Live API!**
 
