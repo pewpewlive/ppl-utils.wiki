@@ -4,6 +4,8 @@ Here, we will learn **how to make a PewPew Live Custom Level**
 
 ### GETTING STARTED
 
+***
+
 So in order to begin making a level, you will need to visit a couple of links.
  
 https://github.com/jyaif/ppl-utils <--- This link right here will take you to the files you need to make your level! Scroll down to **Getting Started** and follow the directions!
@@ -13,6 +15,8 @@ https://jyaif.github.io/ppl-utils/ <--- This link right here is the PewPew Live 
 **Also, make sure you have a text editor to make your code in! If you need help with this, go to the discord and ask about it in #technical-discuss!**
 
 ### PEWPEW LIVE API - FUNCTIONS
+
+***
 
 Before we begin in our first steps to making a level, it is crucial to understand the PewPew Live API.
 
@@ -25,6 +29,8 @@ These are some of the functions that you will be using in PewPew Live! I suggest
 So you see, `print(String str)` would be typed in your code as `pewpew.print(String str)`. The black boxes with green text (things like `String`, `Int`, etc) tell you what kind of data the function uses, and what type of function it is! Don't worry too much about the type of function, focus mainly on the data that the functions take in, like `Int` and `String`.
 
 ### PEWPEW LIVE API - FMATH
+
+***
 
 **Another main part of the API is the Fmath library!**
 
@@ -42,6 +48,8 @@ Another main difference I should note is their decimals! It's a little strange, 
 
 ### PEWPEW LIVE API - ENUMS
 
+***
+
 **The last main part that I need to cover is the Enums section of the API**
 
 ![PewPew Live API Enums](https://i.imgur.com/6iA5ayl.png)
@@ -51,6 +59,8 @@ So what is an `Enum`? `Enum` stands for *Enumerator*, and is just a fancy way of
 **We will go into detail on how to use Enums in specific ways, but for now, that is the general briefing on how to read the PewPew Live API!**
 
 ### WHERE DOES THE LEVEL GO?
+
+***
 
 **So we are finally about to make our level. Where do we keep it? Well at the very top, you went to the main github page and downloaded the files, you need that!**
 
@@ -74,6 +84,8 @@ And there you go! You now have the location of your custom level, and all the le
 
 ### OPEN YOUR LEVEL
 
+***
+
 **Here we can go into the environment that we need to code! Just to let you know, I use a text editor called Visual Studio Code. You may use something different, and again, if you need help with this text editor stuff, reach out in the discord!**
 
 You can either open up just your level file in your text editor, or you can open the folder that contains all the levels. This is helpful for looking at other levels while you code! So head back to this screen below:
@@ -87,6 +99,8 @@ And open the levels folder with your text editor! If you need help with this, fe
 As pointed out by the very helpful green arrow, my level is on the left. The folder was initially empty. You need create a new script that will be your main level script. It HAS to be called `level.lua`. This is how PewPew Live enters into your level and runs it. It might change in the future, but it is good practice to keep consistency. And with the script made, you have an empty canvas. What's next?
 
 ### THE START OF A LEVEL
+
+***
 
 **This next portion will go over how to make your map, and how to spawn the player. Yes! You have to put in the code that spawns the player yourself! But don't worry, it's not too terrible.**
 
