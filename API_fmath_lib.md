@@ -2,6 +2,18 @@
 [//]: # "Manual edits will be overwritten."
 
 # fmath library
+`fmath` contains a set of mathematical functions that work with FixedPoint numbers and integers. `fmath` replaces lua's `math` library in game scripts (you can use Lua's `math` library outside of game scripts).
+* [max_fixedpoint()](#fixedpoint-max_fixedpoint)
+* [random_fixedpoint(min, max)](#fixedpoint-random_fixedpointfixedpoint-min--fixedpoint-max-)
+* [random_int(min, max)](#int-random_intint-min--int-max-)
+* [sqrt(x)](#fixedpoint-sqrtfixedpoint-x-)
+* [from_fraction(numerator, denominator)](#fixedpoint-from_fractionint-numerator--int-denominator-)
+* [to_int(value)](#int-to_intfixedpoint-value-)
+* [abs_fixedpoint(value)](#fixedpoint-abs_fixedpointfixedpoint-value-)
+* [to_fixedpoint(value)](#fixedpoint-to_fixedpointint-value-)
+* [sincos(angle)](#fixedpoint-fixedpoint-sincosfixedpoint-angle-)
+* [atan2(y, x)](#fixedpoint-atan2fixedpoint-y--fixedpoint-x-)
+* [tau()](#fixedpoint-tau)
 ## functions
 ### _FixedPoint_ max_fixedpoint()
 Returns the maximum value a fixedpoint integer can take.
