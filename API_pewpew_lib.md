@@ -41,10 +41,26 @@
 ## functions
 ### _void_ print(_String_ `str` )
 Prints `str` in the console for debugging.
+```lua
+local some_number = 42
+pewpew.print("the value of some_number is: " .. some_number)
+```
 ### _void_ set_level_size(_FixedPoint_ `width` , _FixedPoint_ `height` )
 Sets the level's size. Implicetely adds walls to make sure that entities can not go outside of the level's boudaries. `width` and `height` are clamped to the range ]0fx, 6000fx]. If this function is not called, the level size is (10fx, 10fx), which is uselessly small for most cases.
+```lua
+local width = 300fx
+local height = 200fx
+pewpew.set_level_size(width, height)
+```
 ### _void_ add_update_callback(_Callback_ `update_callback` )
 Adds a callback that will be updated at each game tick.
+```lua
+local tick_count = 0
+pewpew.add_update_callback(function()
+  pewpew.print("this is tick " .. tick_count)
+  tick_count = tick_count + 1
+end)
+```
 ### _int_ get_number_of_players()
 Returns the number of players in the game.
 ### _void_ increase_score_of_player(_int_ `player_index` , _int_ `delta` )
@@ -53,14 +69,28 @@ Increases the score of the player at the specified `index` by an amount of `delt
 Ends the current game.
 ### _FixedPoint_, _FixedPoint_, _FixedPoint_, _FixedPoint_ get_player_inputs(_int_ `player_index` )
 Returns the inputs of the player at the specified `index`. The return values are in order: the movement joystick's angle (between 0 and 2pi), the movement joystick's distance (between 0 and 1), the shoot joystick's angle (between 0 and 2pi), and the shoot joystick's distance (between 0 and 1).
+```lua
+local move_angle, move_distance, shoot_angle, shoot_distance = pewpew.get_player_inputs(0)
+```
 ### _int_ get_score_of_player(_int_ `player_index` )
 Returns the score of the player at the specified `index`. `index` must in the range [0, get_number_of_players() - 1].
 ### _void_ configure_player(_int_ `player_index` , _Map_ {_boolean_ has_lost , _int_ shield , _FixedPoint_ camera_distance , _FixedPoint_ camera_rotation_x_axis , _int_ move_joystick_color , _int_ shoot_joystick_color} `configuration` )
-Configures the player at the specified `index`. `index` must in the range [0, get_number_of_players() - 1].
+Configures the player at the specified `index`. `index` must in the range [0, get_number_of_players() - 1]. A `camera_distance` less than 0fx makes the camera move away from the ship. `camera_rotation_x_axis` is in radian and rotates along the X axis.
+```lua
+pewpew.configure_player(0, {shield = 3, camera_distance = 50fx, move_joystick_color = 0xffff00ff})
+```
 ### _Map_ {_int_ shield , _boolean_ has_lost} get_player_configuration(_int_ `player_index` )
 Returns a map containing the configuration of the player at the specified `player_index`.
+```lua
+local shield = pewpew.get_player_configuration(0).shield
+```
 ### _void_ configure_player_ship_weapon(_EntityId_ `ship_id` , _Map_ {_int_ frequency , _int_ cannon , _int_ duration} `configuration` )
 Configures the weapon of the ship identified with `ship_id` using `configuration`. `frequency` determines the frequency of the shots. `cannon` determines the type of cannon. `duration` determines the number of game ticks during which the weapon will be available. Once the duration expires, the weapon reverts to its permanent configuration. If `duration` is omited, the weapon will be permanently set to this configuration. If `frequency` or `cannon` is omited, the ship is configured to not have any weapon.
+```lua
+local weapon_config = {frequency = pewpew.CannonFrequency.FREQ_10, cannon = pewpew.CannonType.DOUBLE}
+local ship_id = player_helpers.new_player_ship(100fx, 200fx, 0)
+pewpew.configure_player_ship_weapon(ship_id, weapon_config)
+```
 ### _int_ add_arrow_to_player_ship(_EntityId_ `ship_id` , _EntityId_ `target_id` , _int_ `color` )
 Adds an arrow to the ship identified with `ship_id` pointing towards the entity identified with `entity_id`, and returns the identifier of the arrow. `color` specifies the arrow's color. The arrow is automatically removed when the target entity is destroyed.
 ### _void_ remove_arrow_from_player_ship(_EntityId_ `ship_id` , _int_ `arrow_id` )
@@ -69,12 +99,24 @@ Removes the arrow identified by `arrow_id` from the ship identified by `ship_id`
 Makes the player ship transparent for `transparency_duration` game ticks.
 ### _int_ get_entity_count(_int_ `type` )
 Returns the number of entities of type `type` that are alive.
+```lua
+local number_of_bafs = pewpew.get_entity_count(pewpew.EntityType.BAF)
+```
 ### _void_ play_ambient_sound(_String_ `sound_path` , _int_ `index` )
 Plays the sound described at `sound_path` at the index `index`.
+```lua
+pewpew.play_ambient_sound("/dynamic/my_custom_sound.lua", 0)
+```
 ### _void_ play_sound(_String_ `sound_path` , _int_ `index` , _FixedPoint_ `x` , _FixedPoint_ `y` )
 Plays the sound described at `sound_path` at the in-game location of `x`,`y`.
+```lua
+pewpew.play_sound("/dynamic/my_custom_sound.lua", 0, 100fx, 100fx)
+```
 ### _void_ create_explosion(_FixedPoint_ `x` , _FixedPoint_ `y` , _int_ `color` , _FixedPoint_ `scale` , _int_ `particle_count` )
 Creates an explosion of particles at the location `x`,`y`. `scale` should be in the range ]0, 10], and it describes how large the explosion will be, with 1 being an average explosion. `particle_count` is a number in the range [1, 100].
+```lua
+pewpew.create_explosion(200fx, 100fx, 0xffffffff, 1fx, 20)
+```
 ### _EntityId_ new_asteroid(_FixedPoint_ `x` , _FixedPoint_ `y` )
 Creates a new Asteroid at the location `x`,`y` and returns its entityId.
 ### _EntityId_ new_baf(_FixedPoint_ `x` , _FixedPoint_ `y` , _FixedPoint_ `angle` , _FixedPoint_ `speed` , _int_ `lifetime` )
@@ -109,12 +151,26 @@ Sets the position of the entity identified by `id` to `x`,`y`
 Sets the radius of the entity identified by `id`.
 ### _void_ entity_set_update_callback(_EntityId_ `entity_id` , _Callback_ `callback` )
 Sets a callback that will be called at every tick as long as the entity identified by `id` is alive. Remove the callback by passing a nil `callback`.
+```lua
+pewpew.entity_set_update_callback(entity_id, function()
+  local x,y = pewpew.entity_get_position(entity_id)
+  pewpew.entity_set_position(entity_id, x + 2fx, y) -- move the rolling cube to the right
+end
+```
 ### _void_ entity_destroy(_EntityId_ `entity_id` )
 Destroys the entity identified by `id`.
 ### _void_ customizable_entity_set_mesh(_EntityId_ `entity_id` , _String_ `file_path` , _int_ `index` )
 Sets the mesh of the customisable entity identified by `id` to the mesh described in the file `file_path` at the index `index`. `index` starts at 0. If `file_path` is an empty string, the mesh is removed.
+```lua
+local id = pewpew.new_customizable_entity(0fx, 0fx)
+pewpew.customizable_entity_set_mesh(id, "/dynamic/graphics.lua", 0)
+```
 ### _void_ customizable_entity_set_flipping_meshes(_EntityId_ `entity_id` , _String_ `file_path` , _int_ `index_0` , _int_ `index_1` )
 Similar to `customizable_entity_set_mesh`, but sets two meshes that will be used in alternation. By specifying 2 separate meshes, 60 fps animations can be achieved.
+```lua
+local id = pewpew.new_customizable_entity(0fx, 0fx)
+pewpew.customizable_entity_set_flipping_meshes(id, "/dynamic/graphics.lua", 0, 1)
+```
 ### _void_ customizable_entity_set_mesh_color(_EntityId_ `entity_id` , _int_ `color` )
 Sets the color multiplier for the mesh of the customisable entity identified by `id`.
 ### _void_ customizable_entity_set_string(_EntityId_ `entity_id` , _String_ `text` )
@@ -127,6 +183,13 @@ Sets the scale of the mesh of the customisable entity identified by `id`. A `sca
 Sets the rotation angle of the mesh of the customisable entity identified by `id`. The rotation is applied along the axis defined by `x_axis`,`y_axis`,`z_axis`.
 ### _void_ customizable_entity_set_player_collision_callback(_EntityId_ `entity_id` , _Callback_ `collision_callback` )
 Sets the callback for when the customisable entity identified by `id` collides with a player's ship. The callback gets called with the player_id and ship_id that was involved in the collision.
+```lua
+local id = pewpew.new_customizable_entity(100fx, 100fx)
+pewpew.customizable_entity_set_player_collision_callback(id, function(player_id, entity_id)
+  pewpew.print("Collided with player: " ... player_id)
+  pewpew.print("Collided with ship: " ... entity_id)
+end)
+```
 ### _void_ customizable_entity_start_spawning(_EntityId_ `entity_id` , _int_ `spawning_duration` )
 Makes the customisable entity identified by `id` spawn for a duration of `spawning_duration` game ticks.
 ### _void_ customizable_entity_start_exploding(_EntityId_ `entity_id` , _int_ `explosion_duration` )

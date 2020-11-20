@@ -3,6 +3,8 @@
 
 # fmath library
 ## functions
+### _FixedPoint_ max_fixedpoint()
+Returns the maximum value a fixedpoint integer can take.
 ### _FixedPoint_ random_fixedpoint(_FixedPoint_ `min` , _FixedPoint_ `max` )
 Returns a random fixedpoint value in the range [`min`, `max`]. `max` must be greater or equal to `min`.
 ### _int_ random_int(_int_ `min` , _int_ `max` )
@@ -13,9 +15,13 @@ Returns the square root of `x`. `x` must be greater or equal to 0.
 Returns the fixedpoint value representing the fraction `numerator`/`denominator`.
 ### _int_ to_int(_FixedPoint_ `value` )
 Returns the integral part of the `value`.
+### _FixedPoint_ abs_fixedpoint(_FixedPoint_ `value` )
+Returns the absolute value.
 ### _FixedPoint_ to_fixedpoint(_int_ `value` )
 Returns a fixedpoint value with the integral part of `value`, and no fractional part.
 ### _FixedPoint_, _FixedPoint_ sincos(_FixedPoint_ `angle` )
 Returns the sinus and cosinus of `angle`. `angle` is in radian.
+### _FixedPoint_ atan2(_FixedPoint_ `y` , _FixedPoint_ `x` )
+Returns the principal value of the arc tangent of y/x. Returns a value in the range [0, 2π[.
 ### _FixedPoint_ tau()
 Returns τ (aka 2π).
