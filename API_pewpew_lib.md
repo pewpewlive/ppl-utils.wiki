@@ -14,6 +14,7 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [configure_player(player_index, configuration)](#void-configure_playerint-player_index--map-boolean-has_lost--int-shield--fixedpoint-camera_distance--fixedpoint-camera_rotation_x_axis--int-move_joystick_color--int-shoot_joystick_color-configuration-)
 * [get_player_configuration(player_index)](#map-int-shield--boolean-has_lost-get_player_configurationint-player_index-)
 * [configure_player_ship_weapon(ship_id, configuration)](#void-configure_player_ship_weaponentityid-ship_id--map-int-frequency--int-cannon--int-duration-configuration-)
+* [add_damage_to_player_ship(ship_id, damage)](#void-add_damage_to_player_shipentityid-ship_id--int-damage-)
 * [add_arrow_to_player_ship(ship_id, target_id, color)](#int-add_arrow_to_player_shipentityid-ship_id--entityid-target_id--int-color-)
 * [remove_arrow_from_player_ship(ship_id, arrow_id)](#void-remove_arrow_from_player_shipentityid-ship_id--int-arrow_id-)
 * [make_player_ship_transparent(ship_id, transparency_duration)](#void-make_player_ship_transparententityid-ship_id--int-transparency_duration-)
@@ -39,6 +40,7 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [entity_set_radius(entity_id, radius)](#void-entity_set_radiusentityid-entity_id--fixedpoint-radius-)
 * [entity_set_update_callback(entity_id, callback)](#void-entity_set_update_callbackentityid-entity_id--callback-callback-)
 * [entity_destroy(entity_id)](#void-entity_destroyentityid-entity_id-)
+* [customizable_entity_set_position_interpolation(entity_id, enable)](#void-customizable_entity_set_position_interpolationentityid-entity_id--boolean-enable-)
 * [customizable_entity_set_mesh(entity_id, file_path, index)](#void-customizable_entity_set_meshentityid-entity_id--string-file_path--int-index-)
 * [customizable_entity_set_flipping_meshes(entity_id, file_path, index_0, index_1)](#void-customizable_entity_set_flipping_meshesentityid-entity_id--string-file_path--int-index0--int-index1-)
 * [customizable_entity_set_mesh_color(entity_id, color)](#void-customizable_entity_set_mesh_colorentityid-entity_id--int-color-)
@@ -46,6 +48,7 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [customizable_entity_set_mesh_z(entity_id, z)](#void-customizable_entity_set_mesh_zentityid-entity_id--fixedpoint-z-)
 * [customizable_entity_set_mesh_scale(entity_id, scale)](#void-customizable_entity_set_mesh_scaleentityid-entity_id--fixedpoint-scale-)
 * [customizable_entity_set_mesh_angle(entity_id, angle, x_axis, y_axis, z_axis)](#void-customizable_entity_set_mesh_angleentityid-entity_id--fixedpoint-angle--fixedpoint-x_axis--fixedpoint-y_axis--fixedpoint-z_axis-)
+* [customizable_entity_configure_wall_collision(entity_id, collide_with_walls, collision_callback)](#void-customizable_entity_configure_wall_collisionentityid-entity_id--boolean-collide_with_walls--callback-collision_callback-)
 * [customizable_entity_set_player_collision_callback(entity_id, collision_callback)](#void-customizable_entity_set_player_collision_callbackentityid-entity_id--callback-collision_callback-)
 * [customizable_entity_start_spawning(entity_id, spawning_duration)](#void-customizable_entity_start_spawningentityid-entity_id--int-spawning_duration-)
 * [customizable_entity_start_exploding(entity_id, explosion_duration)](#void-customizable_entity_start_explodingentityid-entity_id--int-explosion_duration-)
@@ -56,6 +59,7 @@ The `pewpew` library contains all the functions for configuring levels and manag
  * BAF
  * MOTHERSHIP
  * MOTHERSHIP_BULLET
+ * WARY
 ### MothershipType
  * THREE_CORNERS
  * FOUR_CORNERS
@@ -85,6 +89,11 @@ The `pewpew` library contains all the functions for configuring levels and manag
  * REPULSIVE
  * ATOMIZE
  * SMALL_ATOMIZE
+### WeaponType
+ * BULLET
+ * FREEZE_EXPLOSION
+ * REPULSIVE_EXPLOSION
+ * ATOMIZE_EXPLOSION
 ## functions
 ### _void_ print(_String_ `str` )
 Prints `str` in the console for debugging.
@@ -145,6 +154,8 @@ Configures the weapon of the ship identified with `ship_id` using `configuration
 > pewpew.configure_player_ship_weapon(ship_id, weapon_config)
 > 
 > ```
+### _void_ add_damage_to_player_ship(_EntityId_ `ship_id` , _int_ `damage` )
+Reduces the amount of shield of the player that owns the ship by `damage` points. If the player receives damage while having 0 shields left, the player loses.
 ### _int_ add_arrow_to_player_ship(_EntityId_ `ship_id` , _EntityId_ `target_id` , _int_ `color` )
 Adds an arrow to the ship identified with `ship_id` pointing towards the entity identified with `entity_id`, and returns the identifier of the arrow. `color` specifies the arrow's color. The arrow is automatically removed when the target entity is destroyed.
 ### _void_ remove_arrow_from_player_ship(_EntityId_ `ship_id` , _int_ `arrow_id` )
@@ -171,7 +182,7 @@ Plays the sound described at `sound_path` at the in-game location of `x`,`y`.
 > 
 > ```
 ### _void_ create_explosion(_FixedPoint_ `x` , _FixedPoint_ `y` , _int_ `color` , _FixedPoint_ `scale` , _int_ `particle_count` )
-Creates an explosion of particles at the location `x`,`y`. `scale` should be in the range ]0, 10], and it describes how large the explosion will be, with 1 being an average explosion. `particle_count` is a number in the range [1, 100].
+Creates an explosion of particles at the location `x`,`y`. `color` specifies the color of the explosion. `scale` describes how large the explosion will be. It should be in the range ]0, 10], with 1 being an average explosion. `particle_count` specifies the number of particles that make up the explosion. It must be in the range [1, 100].
 > ```lua
 > pewpew.create_explosion(200fx, 100fx, 0xffffffff, 1fx, 20) -- medium explosion
 > pewpew.create_explosion(300fx, 100fx, 0xffffffff, 3fx, 50) -- large red explosion
@@ -222,12 +233,14 @@ Sets a callback that will be called at every tick as long as the entity identifi
 > ```lua
 > pewpew.entity_set_update_callback(entity_id, function()
 >   local x,y = pewpew.entity_get_position(entity_id)
->   pewpew.entity_set_position(entity_id, x + 2fx, y) -- move the rolling cube to the right
+>   pewpew.entity_set_position(entity_id, x + 2fx, y) -- move the entity to the right
 > end
 > 
 > ```
 ### _void_ entity_destroy(_EntityId_ `entity_id` )
-Destroys the entity identified by `id`.
+Makes the entity identified by `id` immediately disappear forever.
+### _void_ customizable_entity_set_position_interpolation(_EntityId_ `entity_id` , _boolean_ `enable` )
+Sets wether the position of the mesh wil be interpolated when rendering. In general, this should be set to true if the entity will be moving smoothly.
 ### _void_ customizable_entity_set_mesh(_EntityId_ `entity_id` , _String_ `file_path` , _int_ `index` )
 Sets the mesh of the customisable entity identified by `id` to the mesh described in the file `file_path` at the index `index`. `index` starts at 0. If `file_path` is an empty string, the mesh is removed.
 > ```lua
@@ -252,13 +265,15 @@ Sets the height of the mesh of the customisable entity identified by `id`. A `z`
 Sets the scale of the mesh of the customisable entity identified by `id`. A `scale` less than 1 makes the mesh appear smaller, while a `scale` greater than 1 makes the mesh appear larger.
 ### _void_ customizable_entity_set_mesh_angle(_EntityId_ `entity_id` , _FixedPoint_ `angle` , _FixedPoint_ `x_axis` , _FixedPoint_ `y_axis` , _FixedPoint_ `z_axis` )
 Sets the rotation angle of the mesh of the customisable entity identified by `id`. The rotation is applied along the axis defined by `x_axis`,`y_axis`,`z_axis`.
+### _void_ customizable_entity_configure_wall_collision(_EntityId_ `entity_id` , _boolean_ `collide_with_walls` , _Callback_ `collision_callback` )
+`collide_with_walls` configures whether the entity should stop when colliding with walls. If `collision_callback` is not nil, it is called anytime a collision is detected.
 ### _void_ customizable_entity_set_player_collision_callback(_EntityId_ `entity_id` , _Callback_ `collision_callback` )
 Sets the callback for when the customisable entity identified by `id` collides with a player's ship. The callback gets called with the player_id and ship_id that was involved in the collision.
 > ```lua
 > local id = pewpew.new_customizable_entity(100fx, 100fx)
 > pewpew.customizable_entity_set_player_collision_callback(id, function(player_id, entity_id)
->   pewpew.print("Collided with player: " ... player_id)
->   pewpew.print("Collided with ship: " ... entity_id)
+>   pewpew.print("Collided with player: " .. player_id)
+>   pewpew.print("Collided with ship: " .. entity_id)
 > end)
 > 
 > ```
