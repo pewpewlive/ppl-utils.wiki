@@ -50,6 +50,7 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [customizable_entity_set_mesh_angle(entity_id, angle, x_axis, y_axis, z_axis)](#void-customizable_entity_set_mesh_angleentityid-entity_id--fixedpoint-angle--fixedpoint-x_axis--fixedpoint-y_axis--fixedpoint-z_axis-)
 * [customizable_entity_configure_wall_collision(entity_id, collide_with_walls, collision_callback)](#void-customizable_entity_configure_wall_collisionentityid-entity_id--boolean-collide_with_walls--callback-collision_callback-)
 * [customizable_entity_set_player_collision_callback(entity_id, collision_callback)](#void-customizable_entity_set_player_collision_callbackentityid-entity_id--callback-collision_callback-)
+* [customizable_entity_set_weapon_collision_callback(entity_id, weapon_collision_callback)](#void-customizable_entity_set_weapon_collision_callbackentityid-entity_id--callback-weapon_collision_callback-)
 * [customizable_entity_start_spawning(entity_id, spawning_duration)](#void-customizable_entity_start_spawningentityid-entity_id--int-spawning_duration-)
 * [customizable_entity_start_exploding(entity_id, explosion_duration)](#void-customizable_entity_start_explodingentityid-entity_id--int-explosion_duration-)
 ## enums
@@ -276,6 +277,18 @@ Sets the callback for when the customisable entity identified by `id` collides w
 >   pewpew.print("Collided with ship: " .. entity_id)
 > end)
 > 
+> ```
+### _void_ customizable_entity_set_weapon_collision_callback(_EntityId_ `entity_id` , _Callback_ `weapon_collision_callback` )
+Sets the callback for when the customisable entity identified by `id` collides with a player's weapon. The callback gets called with the player_id of the player that triggered the weapon, and the type of the weapon. The callback *must* return a boolean saying whether the entity reacts to the weapon. In the case of a bullet, this boolean determines whether the bullet should be destroyed.
+> ```lua
+> local id = pewpew.new_customizable_entity(100fx, 100fx)
+> pewpew.customizable_entity_set_weapon_collision_callback(id, function(player_id, weapon_type)
+>   pewpew.print("Collided with weapon from player: " .. player_id)
+>   if weapon_type == pewpew.WeaponType.BULLET then
+>     pewpew.print("Collided with bullet!")
+>   end
+>   return true
+> end)
 > ```
 ### _void_ customizable_entity_start_spawning(_EntityId_ `entity_id` , _int_ `spawning_duration` )
 Makes the customisable entity identified by `id` spawn for a duration of `spawning_duration` game ticks.
