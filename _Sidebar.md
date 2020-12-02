@@ -1,5 +1,8 @@
 [**HOME**](Home)
 
+- [[Level design principles]]
+- [[Level restrictions]]
+
 Lua Programming Guides
 - [[Beginner]]
 - [[Intermediate]]
