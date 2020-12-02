@@ -1,8 +1,5 @@
 [**HOME**](Home)
 
-- [[Level design principles]]
-- [[Level restrictions]]
-
 Lua Programming Guides
 - [[Beginner]]
 - [[Intermediate]]
@@ -19,5 +16,7 @@ API
 - [fmath Library](API_fmath_lib)
 
 Other
+- [[Level design principles]]
+- [[Level restrictions]]
 - [#technical-discuss on Discord](https://discord.gg/YvGd2pF)
 - [Miscellaneous trivia](Miscellaneous)
