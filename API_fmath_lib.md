@@ -24,7 +24,7 @@ Returns an integer in the range [`min`, `max`]. `max` must be greater or equal t
 ### _FixedPoint_ sqrt(_FixedPoint_ `x` )
 Returns the square root of `x`. `x` must be greater or equal to 0.
 ### _FixedPoint_ from_fraction(_int_ `numerator` , _int_ `denominator` )
-Returns the fixedpoint value representing the fraction `numerator`/`denominator`.
+Returns the fixedpoint value representing the fraction `numerator`/`denominator`. `denominator` must not be equal to zero.
 ### _int_ to_int(_FixedPoint_ `value` )
 Returns the integral part of the `value`.
 ### _FixedPoint_ abs_fixedpoint(_FixedPoint_ `value` )
