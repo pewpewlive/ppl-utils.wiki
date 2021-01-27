@@ -4,6 +4,7 @@
 # pewpew library
 The `pewpew` library contains all the functions for configuring levels and managing entities.
 * [print(str)](#void-printstring-str-)
+* [print_debug_info()](#void-print_debug_info)
 * [set_level_size(width, height)](#void-set_level_sizefixedpoint-width--fixedpoint-height-)
 * [add_update_callback(update_callback)](#void-add_update_callbackcallback-update_callback-)
 * [get_number_of_players()](#int-get_number_of_players)
@@ -104,6 +105,11 @@ Prints `str` in the console for debugging.
 > ```lua
 > local some_number = 42
 > pewpew.print("the value of some_number is: " .. some_number)
+> ```
+### _void_ print_debug_info()
+Prints debug info: the number of entities created and the amount of memory used by the script.
+> ```lua
+> pewpew.print_debug_info()
 > ```
 ### _void_ set_level_size(_FixedPoint_ `width` , _FixedPoint_ `height` )
 Sets the level's size. Implicetely adds walls to make sure that entities can not go outside of the level's boundaries. `width` and `height` are clamped to the range ]0fx, 6000fx]. If this function is not called, the level size is (10fx, 10fx), which is uselessly small for most cases.
