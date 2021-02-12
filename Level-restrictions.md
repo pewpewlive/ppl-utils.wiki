@@ -1,5 +1,5 @@
 ### Entity count
-At most 1300 entities can exist at any given movement. This includes the player's bullet. If there are already 1300 entities, no more entities will be created. This means that the player won't be able to shoot.
+At most 1300 entities can exist at any given moment. This includes the player's bullet. If there are already 1300 entities, no more entities will be created. This means that the player won't be able to shoot.
 
 ### Duration
 A game lasts at most 1 hour. If the level has not called [`stop_game`](https://github.com/jyaif/ppl-utils/wiki/API_pewpew_lib#void-stop_game) by then, it will be called automatically.
