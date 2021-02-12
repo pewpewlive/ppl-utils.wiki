@@ -6,4 +6,4 @@ The same thing applies (to a lesser extent) to level's borders.
 If players have a very slim chance of getting a bonus that massively increases their score, the top of the leaderboard will be populated by people that were lucky, not by people that were skilled. This is not necessarily a bad thing, but it's something to keep in mind.
 
 ### Be mindful of farming
-Ask yourself if it is possible for the player to accumulate a lot of points (or a lot of shields) simply by not triggering an event. For example, in PewPew 2 at one point in one level shields kept appearing until all enemies were killed. Some players discovered that by leaving one enemy alive, they could farm shields.
+Ask yourself if it is possible for the player to accumulate a lot of points (or a lot of shields) simply by not triggering an event. For example, I once made a level where shields kept appearing until all enemies were killed. Some players discovered that by leaving one enemy alive, they could farm shields.
