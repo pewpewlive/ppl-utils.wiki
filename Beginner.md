@@ -442,7 +442,8 @@ Output:
 local names = {"Jack", "Mike", "Melinda", "Stacy"}
 
 for index, person in pairs(names) do
-print("Person "..index.." is "..person)
+  print("Person "..index.." is "..person)
+end
 ```
 Output:
 ```
