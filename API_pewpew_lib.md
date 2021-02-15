@@ -43,12 +43,13 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [entity_destroy(entity_id)](#void-entity_destroyentityid-entity_id-)
 * [customizable_entity_set_position_interpolation(entity_id, enable)](#void-customizable_entity_set_position_interpolationentityid-entity_id--boolean-enable-)
 * [customizable_entity_set_mesh(entity_id, file_path, index)](#void-customizable_entity_set_meshentityid-entity_id--string-file_path--int-index-)
-* [customizable_entity_set_flipping_meshes(entity_id, file_path, index_0, index_1)](#void-customizable_entity_set_flipping_meshesentityid-entity_id--string-file_path--int-index0--int-index1-)
+* [customizable_entity_set_flipping_meshes(entity_id, file_path, index_0, index_1)](#void-customizable_entity_set_flipping_meshesentityid-entity_id--string-file_path--int-index_0--int-index_1-)
 * [customizable_entity_set_mesh_color(entity_id, color)](#void-customizable_entity_set_mesh_colorentityid-entity_id--int-color-)
 * [customizable_entity_set_string(entity_id, text)](#void-customizable_entity_set_stringentityid-entity_id--string-text-)
 * [customizable_entity_set_mesh_z(entity_id, z)](#void-customizable_entity_set_mesh_zentityid-entity_id--fixedpoint-z-)
 * [customizable_entity_set_mesh_scale(entity_id, scale)](#void-customizable_entity_set_mesh_scaleentityid-entity_id--fixedpoint-scale-)
 * [customizable_entity_set_mesh_angle(entity_id, angle, x_axis, y_axis, z_axis)](#void-customizable_entity_set_mesh_angleentityid-entity_id--fixedpoint-angle--fixedpoint-x_axis--fixedpoint-y_axis--fixedpoint-z_axis-)
+* [customizable_entity_set_visibility_radius(entity_id, radius)](#void-customizable_entity_set_visibility_radiusentityid-entity_id--fixedpoint-radius-)
 * [customizable_entity_configure_wall_collision(entity_id, collide_with_walls, collision_callback)](#void-customizable_entity_configure_wall_collisionentityid-entity_id--boolean-collide_with_walls--callback-collision_callback-)
 * [customizable_entity_set_player_collision_callback(entity_id, collision_callback)](#void-customizable_entity_set_player_collision_callbackentityid-entity_id--callback-collision_callback-)
 * [customizable_entity_set_weapon_collision_callback(entity_id, weapon_collision_callback)](#void-customizable_entity_set_weapon_collision_callbackentityid-entity_id--callback-weapon_collision_callback-)
@@ -226,12 +227,13 @@ Sets the position of the entity identified by `id` to `x`,`y`
 ### _void_ entity_set_radius(_EntityId_ `entity_id` , _FixedPoint_ `radius` )
 Sets the radius of the entity identified by `id`. To give you a sense of scale, motherships have a radius of 28fx.
 ### _void_ entity_set_update_callback(_EntityId_ `entity_id` , _Callback_ `callback` )
-Sets a callback that will be called at every tick as long as the entity identified by `id` is alive. Remove the callback by passing a nil `callback`.
+Sets a callback that will be called at every tick as long as the entity identified by `id` is alive. Remove the callback by passing a nil `callback`. The callbacks gets called with the entity ID.
 > ```lua
-> pewpew.entity_set_update_callback(entity_id, function()
+> local function my_update_callback(entity_id)
 >   local x,y = pewpew.entity_get_position(entity_id)
 >   pewpew.entity_set_position(entity_id, x + 2fx, y) -- move the entity to the right
 > end
+> pewpew.entity_set_update_callback(entity_id, my_update_callback)
 > ```
 ### _void_ entity_destroy(_EntityId_ `entity_id` )
 Makes the entity identified by `id` immediately disappear forever.
@@ -263,22 +265,33 @@ Sets the rotation angle of the mesh of the customizable entity identified by `id
 > -- Rotate the entity by 45 degrees along the z_axis
 > pewpew.customizable_entity_set_mesh_angle(entity_id, fmath.tau() / 8fx, 0fx, 0fx, 1fx)
 > ```
+### _void_ customizable_entity_set_visibility_radius(_EntityId_ `entity_id` , _FixedPoint_ `radius` )
+Sets the radius defining the visibility of the entity. This allows the game to know when an entity is actually visible, which in turns allows to massively optimize the rendering. Use the smallest value possible. If not set, the rendering radius is an unspecified large number that effectively makes the entity always be rendered, even if not visible.
 ### _void_ customizable_entity_configure_wall_collision(_EntityId_ `entity_id` , _boolean_ `collide_with_walls` , _Callback_ `collision_callback` )
-`collide_with_walls` configures whether the entity should stop when colliding with walls. If `collision_callback` is not nil, it is called anytime a collision is detected.
-### _void_ customizable_entity_set_player_collision_callback(_EntityId_ `entity_id` , _Callback_ `collision_callback` )
-Sets the callback for when the customizable entity identified by `id` collides with a player's ship. The callback gets called with the player_index and ship_id that was involved in the collision. Don't forget to set a radius on the customizable entity, otherwise no collisions will be detected.
+`collide_with_walls` configures whether the entity should stop when colliding with walls. If `collision_callback` is not nil, it is called anytime a collision is detected. The callback gets called with the entity id of the entity withthe callback.
 > ```lua
+> function my_wall_collision_callback(entity_id)
+>   pewpew.print("A wall collision happened with entity " .. entity_id)
+> end
 > local id = pewpew.new_customizable_entity(100fx, 100fx)
-> pewpew.customizable_entity_set_player_collision_callback(id, function(player_index, ship_entity_id)
->   pewpew.print("Collided with player: " .. player_index)
->   pewpew.print("Collided with ship: " .. ship_entity_id)
-> end)
+> pewpew.customizable_entity_configure_wall_collision(id, my_wall_collision_callback)
+> ```
+### _void_ customizable_entity_set_player_collision_callback(_EntityId_ `entity_id` , _Callback_ `collision_callback` )
+Sets the callback for when the customizable entity identified by `id` collides with a player's ship. The callback gets called with the entity id of the entity with the callback, and the player_index and ship_id that were involved in the collision. Don't forget to set a radius on the customizable entity, otherwise no collisions will be detected.
+> ```lua
+> function my_collision_callback(entity_id, player_index, ship_entity_id)
+>   pewpew.print("The entity: " .. entity_id)
+>   pewpew.print("Collided with the ship: " .. ship_entity_id)
+>   pewpew.print("That belongs to the player: " .. player_index)
+> end
+> local id = pewpew.new_customizable_entity(100fx, 100fx)
+> pewpew.customizable_entity_set_player_collision_callback(id, my_collision_callback)
 > ```
 ### _void_ customizable_entity_set_weapon_collision_callback(_EntityId_ `entity_id` , _Callback_ `weapon_collision_callback` )
-Sets the callback for when the customizable entity identified by `id` collides with a player's weapon. The callback gets called with the player_index of the player that triggered the weapon, and the type of the weapon. The callback *must* return a boolean saying whether the entity reacts to the weapon. In the case of a bullet, this boolean determines whether the bullet should be destroyed.
+Sets the callback for when the customizable entity identified by `id` collides with a player's weapon. The callback gets called with the entity_id of the entity on which the callback is set, the player_index of the player that triggered the weapon, and the type of the weapon. The callback *must* return a boolean saying whether the entity reacts to the weapon. In the case of a bullet, this boolean determines whether the bullet should be destroyed.
 > ```lua
 > local id = pewpew.new_customizable_entity(100fx, 100fx)
-> pewpew.customizable_entity_set_weapon_collision_callback(id, function(player_index, weapon_type)
+> pewpew.customizable_entity_set_weapon_collision_callback(id, function(entity_id, player_index, weapon_type)
 >   pewpew.print("Collided with weapon from player: " .. player_index)
 >   if weapon_type == pewpew.WeaponType.BULLET then
 >     pewpew.print("Collided with bullet!")
