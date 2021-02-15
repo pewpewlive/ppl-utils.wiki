@@ -18,5 +18,5 @@ API
 Other
 - [[Level design principles]]
 - [[Level restrictions]]
-- [#technical-discuss on Discord](https://discord.gg/YvGd2pF)
+- [#technical-discuss on Discord](https://pewpew.live/discord)
 - [Miscellaneous trivia](Miscellaneous)
