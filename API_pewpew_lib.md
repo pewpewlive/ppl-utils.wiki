@@ -6,6 +6,8 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [print(str)](#void-printstring-str-)
 * [print_debug_info()](#void-print_debug_info)
 * [set_level_size(width, height)](#void-set_level_sizefixedpoint-width--fixedpoint-height-)
+* [add_wall(start_x, start_y, end_x, end_y)](#int-add_wallfixedpoint-start_x--fixedpoint-start_y--fixedpoint-end_x--fixedpoint-end_y-)
+* [remove_wall(wall_id)](#void-remove_wallint-wall_id-)
 * [add_update_callback(update_callback)](#void-add_update_callbackcallback-update_callback-)
 * [get_number_of_players()](#int-get_number_of_players)
 * [increase_score_of_player(player_index, delta)](#void-increase_score_of_playerint-player_index--int-delta-)
@@ -118,6 +120,18 @@ Sets the level's size. Implicetely adds walls to make sure that entities can not
 > local width = 300fx
 > local height = 200fx
 > pewpew.set_level_size(width, height)
+> ```
+### _int_ add_wall(_FixedPoint_ `start_x` , _FixedPoint_ `start_y` , _FixedPoint_ `end_x` , _FixedPoint_ `end_y` )
+Adds a wall to the level from (`start_x`,`start_y`) to (`end_x`,`end_y`), and returns its wall ID. A maximum of 200 walls can be added to a level.
+> ```lua
+> pewpew.add_wall(100fx, 100fx, 200fx, 200fx)
+> ```
+### _void_ remove_wall(_int_ `wall_id` )
+Remove the wall with the given `wall_id`.
+> ```lua
+> local wall_id = pewpew.add_wall(100fx, 100fx, 200fx, 200fx)
+> -- Later, when the wall needs to be removed:
+> pewpew.remove_wall(wall_id)
 > ```
 ### _void_ add_update_callback(_Callback_ `update_callback` )
 Adds a callback that will be updated at each game tick.
