@@ -22,7 +22,7 @@ You can upload your level by signing into your account on [https://pewpew.live] 
 When writing code, it is recommended to follow [LuaRocks's style guide], but using 2 space
 indentation to be consistent with the rest of PewPew's codebase.
 
-[Discord chat room]: https://discord.gg/YvGd2pF
+[Discord]: https://pewpew.live/discord
 [simple_level]: https://github.com/jyaif/ppl-utils/blob/d32dbec8a171c9bcc0f800dcd864f175c42c34fd/content/levels/simple_level/
 [LuaRocks's style guide]: https://github.com/luarocks/lua-style-guide
 [https://pewpew.live]: https://pewpew.live
