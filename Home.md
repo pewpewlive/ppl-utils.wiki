@@ -4,7 +4,7 @@ Levels are created by writing Lua code. If you are new to programming or new to 
 
 If you are already familiar with programming, a good approach is to first look at the examples (for example, the [simple_level]) to get a feeling of how a level is made, and then come back to the wiki to get more precise information about the various aspect of level creation.
 
-If you have questions, I (the creator) and many level creators are available on [Discord].
+If you have questions, the game's creator and many level creators are available on [Discord].
 
 # Level structure
 
