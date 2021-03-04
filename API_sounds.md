@@ -18,7 +18,7 @@ The following fields can be used to describe a sound:
 * sustainPunch (in seconds)
 * amplification
 * tremoloDepth
-* tremoloFrequency
+* tremoloFrequency (in hertz)
 * frequency (in hertz)
 * frequencyDeltaSweep
 * frequencyJump1Onset
@@ -26,8 +26,8 @@ The following fields can be used to describe a sound:
 * frequencyJump1Amount
 * frequencyJump2Amount
 * frequencySweep
-* vibratoFrequency
-* vibratoDepth
+* vibratoFrequency (in hertz)
+* vibratoDepth (in hertz)
 * flangerOffset
 * flangerOffsetSweep
 * repeatFrequency
