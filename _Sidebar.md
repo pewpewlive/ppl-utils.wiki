@@ -9,7 +9,6 @@ Files information
 - [Manifest files](API_manifest)
 - [Mesh files](API_meshes)
 - [Sound files](API_sounds)
-- [LICENSE](API_license)
 
 API
 - [Types](API_types)
