@@ -14,6 +14,7 @@ API
 - [Types](API_types)
 - [pewpew Library](API_pewpew_lib)
 - [fmath Library](API_fmath_lib)
+- [math Library](API_math_lib)
 
 Other
 - [[Level design principles]]
