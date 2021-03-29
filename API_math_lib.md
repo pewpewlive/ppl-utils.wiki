@@ -1,10 +1,12 @@
-The lua `math` lib is only available for meshes and sound effects.
-It is not available when creating levels because the functions it offer are often non-deterministic.
+The lua `math` library is only available for meshes and sound effects.
+It is not available when creating levels because the functions it offer are often for dealing with floating point numbers.
+
+The official lua website has the [documentation](https://www.lua.org/manual/5.3/manual.html#6.7) for the math library.
 
 The only absent API is `randomseed` (the RNG is already seeded with a good seed).
-If you need a predictable random sequence, use your own RNG in lua.
+If you need a predictable random sequence, use your own RNG implemented in lua.
 
-Here's the full list of available functions:
+For convenience, here's the list of available functions:
 * `abs`
 * `acos`
 * `asin`
