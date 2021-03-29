@@ -1,5 +1,5 @@
 Only a subset of the standard Lua libraries are available in PewPew Live:
-The string library, the table library, and (for meshes and sound effects only) the math library.
+The [string](https://github.com/jyaif/ppl-utils/wiki/API_standard_lua_libs#string-library) library, the [table](https://github.com/jyaif/ppl-utils/wiki/API_standard_lua_libs#table-library) library, and (for meshes and sound effects only) the [math](https://github.com/jyaif/ppl-utils/wiki/API_standard_lua_libs#math-library) library.
 
 # String library
 
