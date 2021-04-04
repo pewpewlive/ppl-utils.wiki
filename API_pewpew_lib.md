@@ -36,6 +36,8 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [new_rolling_sphere(x, y, angle, speed)](#entityid-new_rolling_spherefixedpoint-x--fixedpoint-y--fixedpoint-angle--fixedpoint-speed-)
 * [new_wary(x, y)](#entityid-new_waryfixedpoint-x--fixedpoint-y-)
 * [new_ufo(x, y, dx)](#entityid-new_ufofixedpoint-x--fixedpoint-y--fixedpoint-dx-)
+* [rolling_cube_set_enable_collisions_with_walls(entity_id, collide_with_walls)](#void-rolling_cube_set_enable_collisions_with_wallsentityid-entity_id--boolean-collide_with_walls-)
+* [ufo_set_enable_collisions_with_walls(entity_id, collide_with_walls)](#void-ufo_set_enable_collisions_with_wallsentityid-entity_id--boolean-collide_with_walls-)
 * [entity_get_position(entity_id)](#fixedpoint-fixedpoint-entity_get_positionentityid-entity_id-)
 * [entity_get_is_alive(entity_id)](#boolean-entity_get_is_aliveentityid-entity_id-)
 * [entity_get_is_started_to_be_destroyed(entity_id)](#boolean-entity_get_is_started_to_be_destroyedentityid-entity_id-)
@@ -61,6 +63,7 @@ The `pewpew` library contains all the functions for configuring levels and manag
 ### EntityType
  * ASTEROID
  * BAF
+ * CROWDER
  * INERTIAC
  * MOTHERSHIP
  * MOTHERSHIP_BULLET
@@ -208,6 +211,9 @@ Creates a new Asteroid at the location `x`,`y` and returns its entityId.
 Creates a new BAF at the location `x`,`y`, and returns its entityId. `angle` specifies the angle at which the BAF will move. `speed` specifies the maximum speed it will reach. `lifetime` indicates the number of game ticks after which the BAF is destroyed the next time it hits a wall. Specify a negative `lifetime` to create a BAF that lives forever.
 ### _EntityId_ new_bomb(_FixedPoint_ `x` , _FixedPoint_ `y` , _int_ `type` )
 Creates a new Bomb at the location `x`,`y`, and returns its entityId.
+> ```lua
+> pewpew.new_bomb(10fx, 10fx, pewpew.BombType.SMALL_ATOMIZE)
+> ```
 ### _EntityId_ new_customizable_entity(_FixedPoint_ `x` , _FixedPoint_ `y` )
 Creates a new customizable entity at the location `x`,`y`, and returns its entityId.
 ### _EntityId_ new_inertiac(_FixedPoint_ `x` , _FixedPoint_ `y` , _FixedPoint_ `acceleration` , _FixedPoint_ `angle` )
@@ -227,6 +233,16 @@ Creates a new Rolling Sphere at the location `x`,`y`, and returns its entityId.
 Creates a new Wary at the location `x`,`y`.
 ### _EntityId_ new_ufo(_FixedPoint_ `x` , _FixedPoint_ `y` , _FixedPoint_ `dx` )
 Creates a new UFO at the location `x`,`y` moving horizontally at the speed of `dx`, and returns its entityId.
+### _void_ rolling_cube_set_enable_collisions_with_walls(_EntityId_ `entity_id` , _boolean_ `collide_with_walls` )
+Sets whether the rolling cube identified with `id` collides with walls. By default it does not.
+> ```lua
+> local x,y = pewpew.rolling_cube_set_enable_collisions_with_walls(id, true)
+> ```
+### _void_ ufo_set_enable_collisions_with_walls(_EntityId_ `entity_id` , _boolean_ `collide_with_walls` )
+Sets whether the ufo identified with `id` collides with walls. By default it does not.
+> ```lua
+> local x,y = pewpew.ufo_set_enable_collisions_with_walls(id, true)
+> ```
 ### _FixedPoint_, _FixedPoint_ entity_get_position(_EntityId_ `entity_id` )
 Returns the position of the entity identified by `id`.
 > ```lua
@@ -282,9 +298,9 @@ Sets the rotation angle of the mesh of the customizable entity identified by `id
 ### _void_ customizable_entity_set_visibility_radius(_EntityId_ `entity_id` , _FixedPoint_ `radius` )
 Sets the radius defining the visibility of the entity. This allows the game to know when an entity is actually visible, which in turns allows to massively optimize the rendering. Use the smallest value possible. If not set, the rendering radius is an unspecified large number that effectively makes the entity always be rendered, even if not visible.
 ### _void_ customizable_entity_configure_wall_collision(_EntityId_ `entity_id` , _boolean_ `collide_with_walls` , _Callback_ `collision_callback` )
-`collide_with_walls` configures whether the entity should stop when colliding with walls. If `collision_callback` is not nil, it is called anytime a collision is detected. The callback gets called with the entity id of the entity withthe callback.
+`collide_with_walls` configures whether the entity should stop when colliding with walls. If `collision_callback` is not nil, it is called anytime a collision is detected. The callback gets called with the entity id of the entity withthe callback, and with the normal to the wall.
 > ```lua
-> function my_wall_collision_callback(entity_id)
+> function my_wall_collision_callback(entity_id, wall_normal_x, wall_normal_y)
 >   pewpew.print("A wall collision happened with entity " .. entity_id)
 > end
 > local id = pewpew.new_customizable_entity(100fx, 100fx)
