@@ -22,7 +22,7 @@ The library exposes the following functions:
 * `packsize`
 * `unpack`
 
-The official Lua website has the [documentation](https://www.lua.org/manual/5.3/manual.html#6.7) for the string library.
+The official Lua website has the [documentation](https://www.lua.org/manual/5.3/manual.html#6.4) for the string library.
 
 # Table library
 
