@@ -21,7 +21,9 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [add_arrow_to_player_ship(ship_id, target_id, color)](#int-add_arrow_to_player_shipentityid-ship_id--entityid-target_id--int-color-)
 * [remove_arrow_from_player_ship(ship_id, arrow_id)](#void-remove_arrow_from_player_shipentityid-ship_id--int-arrow_id-)
 * [make_player_ship_transparent(ship_id, transparency_duration)](#void-make_player_ship_transparententityid-ship_id--int-transparency_duration-)
+* [get_entities_colliding_with_disk(center_x, center_y, radius)](#list-<entityid>-get_entities_colliding_with_diskfixedpoint-center_x--fixedpoint-center_y--fixedpoint-radius-)
 * [get_entity_count(type)](#int-get_entity_countint-type-)
+* [get_entity_type(entity_id)](#int-get_entity_typeentityid-entity_id-)
 * [play_ambient_sound(sound_path, index)](#void-play_ambient_soundstring-sound_path--int-index-)
 * [play_sound(sound_path, index, x, y)](#void-play_soundstring-sound_path--int-index--fixedpoint-x--fixedpoint-y-)
 * [create_explosion(x, y, color, scale, particle_count)](#void-create_explosionfixedpoint-x--fixedpoint-y--int-color--fixedpoint-scale--int-particle_count-)
@@ -32,6 +34,7 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [new_inertiac(x, y, acceleration, angle)](#entityid-new_inertiacfixedpoint-x--fixedpoint-y--fixedpoint-acceleration--fixedpoint-angle-)
 * [new_mothership(x, y, type, angle)](#entityid-new_mothershipfixedpoint-x--fixedpoint-y--int-type--fixedpoint-angle-)
 * [new_player_ship(x, y, player_index)](#entityid-new_player_shipfixedpoint-x--fixedpoint-y--int-player_index-)
+* [new_player_bullet(x, y, angle, player_index)](#entityid-new_player_bulletfixedpoint-x--fixedpoint-y--fixedpoint-angle--int-player_index-)
 * [new_rolling_cube(x, y)](#entityid-new_rolling_cubefixedpoint-x--fixedpoint-y-)
 * [new_rolling_sphere(x, y, angle, speed)](#entityid-new_rolling_spherefixedpoint-x--fixedpoint-y--fixedpoint-angle--fixedpoint-speed-)
 * [new_wary(x, y)](#entityid-new_waryfixedpoint-x--fixedpoint-y-)
@@ -45,6 +48,7 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [entity_set_radius(entity_id, radius)](#void-entity_set_radiusentityid-entity_id--fixedpoint-radius-)
 * [entity_set_update_callback(entity_id, callback)](#void-entity_set_update_callbackentityid-entity_id--callback-callback-)
 * [entity_destroy(entity_id)](#void-entity_destroyentityid-entity_id-)
+* [entity_react_to_weapon(entity_id, weapon)](#boolean-entity_react_to_weaponentityid-entity_id--map-int-type--fixedpoint-x--fixedpoint-y--int-player_index-weapon-)
 * [customizable_entity_set_position_interpolation(entity_id, enable)](#void-customizable_entity_set_position_interpolationentityid-entity_id--boolean-enable-)
 * [customizable_entity_set_mesh(entity_id, file_path, index)](#void-customizable_entity_set_meshentityid-entity_id--string-file_path--int-index-)
 * [customizable_entity_set_flipping_meshes(entity_id, file_path, index_0, index_1)](#void-customizable_entity_set_flipping_meshesentityid-entity_id--string-file_path--int-index_0--int-index_1-)
@@ -53,6 +57,7 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [customizable_entity_set_mesh_z(entity_id, z)](#void-customizable_entity_set_mesh_zentityid-entity_id--fixedpoint-z-)
 * [customizable_entity_set_mesh_scale(entity_id, scale)](#void-customizable_entity_set_mesh_scaleentityid-entity_id--fixedpoint-scale-)
 * [customizable_entity_set_mesh_angle(entity_id, angle, x_axis, y_axis, z_axis)](#void-customizable_entity_set_mesh_angleentityid-entity_id--fixedpoint-angle--fixedpoint-x_axis--fixedpoint-y_axis--fixedpoint-z_axis-)
+* [customizable_entity_add_rotation_to_mesh(entity_id, angle, x_axis, y_axis, z_axis)](#void-customizable_entity_add_rotation_to_meshentityid-entity_id--fixedpoint-angle--fixedpoint-x_axis--fixedpoint-y_axis--fixedpoint-z_axis-)
 * [customizable_entity_set_visibility_radius(entity_id, radius)](#void-customizable_entity_set_visibility_radiusentityid-entity_id--fixedpoint-radius-)
 * [customizable_entity_configure_wall_collision(entity_id, collide_with_walls, collision_callback)](#void-customizable_entity_configure_wall_collisionentityid-entity_id--boolean-collide_with_walls--callback-collision_callback-)
 * [customizable_entity_set_player_collision_callback(entity_id, collision_callback)](#void-customizable_entity_set_player_collision_callbackentityid-entity_id--callback-collision_callback-)
@@ -63,7 +68,6 @@ The `pewpew` library contains all the functions for configuring levels and manag
 ### EntityType
  * ASTEROID
  * BAF
- * CROWDER
  * INERTIAC
  * MOTHERSHIP
  * MOTHERSHIP_BULLET
@@ -71,6 +75,10 @@ The `pewpew` library contains all the functions for configuring levels and manag
  * ROLLING_SPHERE
  * UFO
  * WARY
+ * CROWDER
+ * CUSTOMIZABLE_ENTITY
+ * SHIP
+ * BOMB
 ### MothershipType
  * THREE_CORNERS
  * FOUR_CORNERS
@@ -183,11 +191,24 @@ Adds an arrow to the ship identified with `ship_id` pointing towards the entity 
 Removes the arrow identified by `arrow_id` from the ship identified by `ship_id`.
 ### _void_ make_player_ship_transparent(_EntityId_ `ship_id` , _int_ `transparency_duration` )
 Makes the player ship transparent for `transparency_duration` game ticks.
+### _List_ <_EntityId_> get_entities_colliding_with_disk(_FixedPoint_ `center_x` , _FixedPoint_ `center_y` , _FixedPoint_ `radius` )
+Returns the list of collidable entities (which includes all enemies) that overlap with the given disk.
+> ```lua
+> local entities = pewpew.get_entities_colliding_with_disk(100fx, 100fx, 30fx)
+> ```
 ### _int_ get_entity_count(_int_ `type` )
 Returns the number of entities of type `type` that are alive.
 > ```lua
 > local number_of_bafs = pewpew.get_entity_count(pewpew.EntityType.BAF)
 > local number_of_asteroids = pewpew.get_entity_count(pewpew.EntityType.ASTEROID)
+> ```
+### _int_ get_entity_type(_EntityId_ `entity_id` )
+Returns the type of the given entity.
+> ```lua
+> local type = pewpew.get_entity_type(id)
+> if type == pewpew.EntityType.BAF then
+>   pewpew.print("the entity is a BAF")
+> end
 > ```
 ### _void_ play_ambient_sound(_String_ `sound_path` , _int_ `index` )
 Plays the sound described at `sound_path` at the index `index`.
@@ -225,6 +246,8 @@ Creates a new Mothership at the location `x`,`y`, and returns its entityId.
 > ```
 ### _EntityId_ new_player_ship(_FixedPoint_ `x` , _FixedPoint_ `y` , _int_ `player_index` )
 Creates a new Player Ship at the location `x`,`y` for the player identified by `player_index`, and returns its entityId.
+### _EntityId_ new_player_bullet(_FixedPoint_ `x` , _FixedPoint_ `y` , _FixedPoint_ `angle` , _int_ `player_index` )
+Creates a new bullet at the location `x`,`y` with the angle `angle` belonging to the player at the index `player_index`. Returns the entityId of the bullet.
 ### _EntityId_ new_rolling_cube(_FixedPoint_ `x` , _FixedPoint_ `y` )
 Creates a new Rolling Cube at the location `x`,`y`, and returns its entityId.
 ### _EntityId_ new_rolling_sphere(_FixedPoint_ `x` , _FixedPoint_ `y` , _FixedPoint_ `angle` , _FixedPoint_ `speed` )
@@ -267,6 +290,8 @@ Sets a callback that will be called at every tick as long as the entity identifi
 > ```
 ### _void_ entity_destroy(_EntityId_ `entity_id` )
 Makes the entity identified by `id` immediately disappear forever.
+### _boolean_ entity_react_to_weapon(_EntityId_ `entity_id` , _Map_ {_int_ type , _FixedPoint_ x , _FixedPoint_ y , _int_ player_index} `weapon` )
+Makes the entity identified by `id` react to the weapon described in `weapon_description`. Returns whether the entity reacted to the weapon. The returned value is typically used to decide whether the weapon should continue to exist or not.
 ### _void_ customizable_entity_set_position_interpolation(_EntityId_ `entity_id` , _boolean_ `enable` )
 Sets whether the position of the mesh wil be interpolated when rendering. In general, this should be set to true if the entity will be moving smoothly.
 ### _void_ customizable_entity_set_mesh(_EntityId_ `entity_id` , _String_ `file_path` , _int_ `index` )
@@ -294,6 +319,12 @@ Sets the rotation angle of the mesh of the customizable entity identified by `id
 > ```lua
 > -- Rotate the entity by 45 degrees along the z_axis
 > pewpew.customizable_entity_set_mesh_angle(entity_id, fmath.tau() / 8fx, 0fx, 0fx, 1fx)
+> ```
+### _void_ customizable_entity_add_rotation_to_mesh(_EntityId_ `entity_id` , _FixedPoint_ `angle` , _FixedPoint_ `x_axis` , _FixedPoint_ `y_axis` , _FixedPoint_ `z_axis` )
+Adds a rotation to the mesh of the customizable entity identified by `id`. The rotation is applied along the axis defined by `x_axis`,`y_axis`,`z_axis`.
+> ```lua
+> -- Rotate the entity by 45 degrees along the z_axis
+> pewpew.customizable_entity_add_rotation_to_mesh(entity_id, fmath.tau() / 8fx, 0fx, 0fx, 1fx)
 > ```
 ### _void_ customizable_entity_set_visibility_radius(_EntityId_ `entity_id` , _FixedPoint_ `radius` )
 Sets the radius defining the visibility of the entity. This allows the game to know when an entity is actually visible, which in turns allows to massively optimize the rendering. Use the smallest value possible. If not set, the rendering radius is an unspecified large number that effectively makes the entity always be rendered, even if not visible.
