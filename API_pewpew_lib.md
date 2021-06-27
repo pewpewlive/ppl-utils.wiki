@@ -21,6 +21,7 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [add_arrow_to_player_ship(ship_id, target_id, color)](#int-add_arrow_to_player_shipentityid-ship_id--entityid-target_id--int-color-)
 * [remove_arrow_from_player_ship(ship_id, arrow_id)](#void-remove_arrow_from_player_shipentityid-ship_id--int-arrow_id-)
 * [make_player_ship_transparent(ship_id, transparency_duration)](#void-make_player_ship_transparententityid-ship_id--int-transparency_duration-)
+* [set_player_ship_speed(ship_id, factor, offset, duration)](#fixedpoint-set_player_ship_speedentityid-ship_id--fixedpoint-factor--fixedpoint-offset--int-duration-)
 * [get_entities_colliding_with_disk(center_x, center_y, radius)](#list-<entityid>-get_entities_colliding_with_diskfixedpoint-center_x--fixedpoint-center_y--fixedpoint-radius-)
 * [get_entity_count(type)](#int-get_entity_countint-type-)
 * [get_entity_type(entity_id)](#int-get_entity_typeentityid-entity_id-)
@@ -56,7 +57,9 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [customizable_entity_set_string(entity_id, text)](#void-customizable_entity_set_stringentityid-entity_id--string-text-)
 * [customizable_entity_set_mesh_z(entity_id, z)](#void-customizable_entity_set_mesh_zentityid-entity_id--fixedpoint-z-)
 * [customizable_entity_set_mesh_scale(entity_id, scale)](#void-customizable_entity_set_mesh_scaleentityid-entity_id--fixedpoint-scale-)
+* [customizable_entity_set_mesh_xyz_scale(entity_id, x_scale, y_scale, z_scale)](#void-customizable_entity_set_mesh_xyz_scaleentityid-entity_id--fixedpoint-x_scale--fixedpoint-y_scale--fixedpoint-z_scale-)
 * [customizable_entity_set_mesh_angle(entity_id, angle, x_axis, y_axis, z_axis)](#void-customizable_entity_set_mesh_angleentityid-entity_id--fixedpoint-angle--fixedpoint-x_axis--fixedpoint-y_axis--fixedpoint-z_axis-)
+* [customizable_entity_configure_music_response(entity_id, config)](#void-customizable_entity_configure_music_responseentityid-entity_id--map-int-color_start--int-color_end--fixedpoint-scale_x_start--fixedpoint-scale_x_end--fixedpoint-scale_y_start--fixedpoint-scale_y_end--fixedpoint-scale_z_start--fixedpoint-scale_z_end-config-)
 * [customizable_entity_add_rotation_to_mesh(entity_id, angle, x_axis, y_axis, z_axis)](#void-customizable_entity_add_rotation_to_meshentityid-entity_id--fixedpoint-angle--fixedpoint-x_axis--fixedpoint-y_axis--fixedpoint-z_axis-)
 * [customizable_entity_set_visibility_radius(entity_id, radius)](#void-customizable_entity_set_visibility_radiusentityid-entity_id--fixedpoint-radius-)
 * [customizable_entity_configure_wall_collision(entity_id, collide_with_walls, collision_callback)](#void-customizable_entity_configure_wall_collisionentityid-entity_id--boolean-collide_with_walls--callback-collision_callback-)
@@ -191,6 +194,9 @@ Adds an arrow to the ship identified with `ship_id` pointing towards the entity 
 Removes the arrow identified by `arrow_id` from the ship identified by `ship_id`.
 ### _void_ make_player_ship_transparent(_EntityId_ `ship_id` , _int_ `transparency_duration` )
 Makes the player ship transparent for `transparency_duration` game ticks.
+### _FixedPoint_ set_player_ship_speed(_EntityId_ `ship_id` , _FixedPoint_ `factor` , _FixedPoint_ `offset` , _int_ `duration` )
+Sets and returns the **effective speed** of the specified player ship as a function of the **base speed** of the ship. By default, a player ship moves according to its base speed, which is 10 distance units per tick (in the future, different ships may have different base speeds). 
+Assuming the base speed of the ship is S, the new effective speed will be `(factor*S)+offset`. `duration` is the number of ticks during which the effective speed will be applied. Afterwards, the ship's speed reverts to its base speed. If `duration` is negative, the effective speed never reverts to the base speed.
 ### _List_ <_EntityId_> get_entities_colliding_with_disk(_FixedPoint_ `center_x` , _FixedPoint_ `center_y` , _FixedPoint_ `radius` )
 Returns the list of collidable entities (which includes all enemies) that overlap with the given disk.
 > ```lua
@@ -291,7 +297,7 @@ Sets a callback that will be called at every tick as long as the entity identifi
 ### _void_ entity_destroy(_EntityId_ `entity_id` )
 Makes the entity identified by `id` immediately disappear forever.
 ### _boolean_ entity_react_to_weapon(_EntityId_ `entity_id` , _Map_ {_int_ type , _FixedPoint_ x , _FixedPoint_ y , _int_ player_index} `weapon` )
-Makes the entity identified by `id` react to the weapon described in `weapon_description`. Returns whether the entity reacted to the weapon. The returned value is typically used to decide whether the weapon should continue to exist or not.
+Makes the entity identified by `id` react to the weapon described in `weapon_description`. Returns whether the entity reacted to the weapon. The returned value is typically used to decide whether the weapon should continue to exist or not. In the case of an explosion, `x` and `y` should store the origin of the explosion. In the case of a bullet, `x` and `y` should store the vector of the bullet.
 ### _void_ customizable_entity_set_position_interpolation(_EntityId_ `entity_id` , _boolean_ `enable` )
 Sets whether the position of the mesh wil be interpolated when rendering. In general, this should be set to true if the entity will be moving smoothly.
 ### _void_ customizable_entity_set_mesh(_EntityId_ `entity_id` , _String_ `file_path` , _int_ `index` )
@@ -314,11 +320,19 @@ Sets the string to be displayed as part of the mesh of the customizable entity i
 Sets the height of the mesh of the customizable entity identified by `id`. A `z` greater to 0 makes the mesh be closer, while a `z` less than 0 makes the mesh be further away.
 ### _void_ customizable_entity_set_mesh_scale(_EntityId_ `entity_id` , _FixedPoint_ `scale` )
 Sets the scale of the mesh of the customizable entity identified by `id`. A `scale` less than 1 makes the mesh appear smaller, while a `scale` greater than 1 makes the mesh appear larger.
+### _void_ customizable_entity_set_mesh_xyz_scale(_EntityId_ `entity_id` , _FixedPoint_ `x_scale` , _FixedPoint_ `y_scale` , _FixedPoint_ `z_scale` )
+Sets the scale of the mesh of the customizable entity identified by `id` along the x,y,z axis. A `scale` less than 1 makes the mesh appear smaller, while a `scale` greater than 1 makes the mesh appear larger.
 ### _void_ customizable_entity_set_mesh_angle(_EntityId_ `entity_id` , _FixedPoint_ `angle` , _FixedPoint_ `x_axis` , _FixedPoint_ `y_axis` , _FixedPoint_ `z_axis` )
 Sets the rotation angle of the mesh of the customizable entity identified by `id`. The rotation is applied along the axis defined by `x_axis`,`y_axis`,`z_axis`.
 > ```lua
 > -- Rotate the entity by 45 degrees along the z_axis
 > pewpew.customizable_entity_set_mesh_angle(entity_id, fmath.tau() / 8fx, 0fx, 0fx, 1fx)
+> ```
+### _void_ customizable_entity_configure_music_response(_EntityId_ `entity_id` , _Map_ {_int_ color_start , _int_ color_end , _FixedPoint_ scale_x_start , _FixedPoint_ scale_x_end , _FixedPoint_ scale_y_start , _FixedPoint_ scale_y_end , _FixedPoint_ scale_z_start , _FixedPoint_ scale_z_end} `config` )
+Configures the way the entity is going to respond to the music.
+> ```lua
+>   -- Makes the entity larger
+>   pewpew.customizable_entity_configure_music_response(entity_id, {scale_x_start = 1fx, scale_x_end = 2fx})
 > ```
 ### _void_ customizable_entity_add_rotation_to_mesh(_EntityId_ `entity_id` , _FixedPoint_ `angle` , _FixedPoint_ `x_axis` , _FixedPoint_ `y_axis` , _FixedPoint_ `z_axis` )
 Adds a rotation to the mesh of the customizable entity identified by `id`. The rotation is applied along the axis defined by `x_axis`,`y_axis`,`z_axis`.
