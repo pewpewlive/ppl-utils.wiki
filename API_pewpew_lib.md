@@ -30,6 +30,8 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [create_explosion(x, y, color, scale, particle_count)](#void-create_explosionfixedpoint-x--fixedpoint-y--int-color--fixedpoint-scale--int-particle_count-)
 * [new_asteroid(x, y)](#entityid-new_asteroidfixedpoint-x--fixedpoint-y-)
 * [new_baf(x, y, angle, speed, lifetime)](#entityid-new_baffixedpoint-x--fixedpoint-y--fixedpoint-angle--fixedpoint-speed--int-lifetime-)
+* [new_baf_red(x, y, angle, speed, lifetime)](#entityid-new_baf_redfixedpoint-x--fixedpoint-y--fixedpoint-angle--fixedpoint-speed--int-lifetime-)
+* [new_baf_blue(x, y, angle, speed, lifetime)](#entityid-new_baf_bluefixedpoint-x--fixedpoint-y--fixedpoint-angle--fixedpoint-speed--int-lifetime-)
 * [new_bomb(x, y, type)](#entityid-new_bombfixedpoint-x--fixedpoint-y--int-type-)
 * [new_customizable_entity(x, y)](#entityid-new_customizable_entityfixedpoint-x--fixedpoint-y-)
 * [new_inertiac(x, y, acceleration, angle)](#entityid-new_inertiacfixedpoint-x--fixedpoint-y--fixedpoint-acceleration--fixedpoint-angle-)
@@ -236,6 +238,10 @@ Creates an explosion of particles at the location `x`,`y`. `color` specifies the
 Creates a new Asteroid at the location `x`,`y` and returns its entityId.
 ### _EntityId_ new_baf(_FixedPoint_ `x` , _FixedPoint_ `y` , _FixedPoint_ `angle` , _FixedPoint_ `speed` , _int_ `lifetime` )
 Creates a new BAF at the location `x`,`y`, and returns its entityId. `angle` specifies the angle at which the BAF will move. `speed` specifies the maximum speed it will reach. `lifetime` indicates the number of game ticks after which the BAF is destroyed the next time it hits a wall. Specify a negative `lifetime` to create a BAF that lives forever.
+### _EntityId_ new_baf_red(_FixedPoint_ `x` , _FixedPoint_ `y` , _FixedPoint_ `angle` , _FixedPoint_ `speed` , _int_ `lifetime` )
+Creates a new red BAF at the location `x`,`y`, and returns its entityId. A red BAF has more health points than a regular BAF. `angle` specifies the angle at which the BAF will move. `speed` specifies the maximum speed it will reach. `lifetime` indicates the number of game ticks after which the BAF is destroyed the next time it hits a wall. Specify a negative `lifetime` to create a BAF that lives forever.
+### _EntityId_ new_baf_blue(_FixedPoint_ `x` , _FixedPoint_ `y` , _FixedPoint_ `angle` , _FixedPoint_ `speed` , _int_ `lifetime` )
+Creates a new blue BAF at the location `x`,`y`, and returns its entityId. A blue BAF bounces on walls with a slightly randomized angle. `angle` specifies the angle at which the BAF will move. `speed` specifies the maximum speed it will reach. `lifetime` indicates the number of game ticks after which the BAF is destroyed the next time it hits a wall. Specify a negative `lifetime` to create a BAF that lives forever.
 ### _EntityId_ new_bomb(_FixedPoint_ `x` , _FixedPoint_ `y` , _int_ `type` )
 Creates a new Bomb at the location `x`,`y`, and returns its entityId.
 > ```lua
