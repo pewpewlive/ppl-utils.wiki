@@ -25,11 +25,11 @@ indentation to be consistent with the rest of PewPew's codebase.
 # Helpful tools and utilities
 
 * [PewPewLive-MeshExporter] is a Blender plugin for converting scenes into PewPew Live 3D meshes.
-* [Pewhelp-vscode] is a Visual Studio code extension that helps creating PewPew Live levels.
+* [PewPewSnippets] is a Visual Studio code extension that helps creating PewPew Live levels.
 
 [Discord]: https://pewpew.live/discord
 [simple_level]: https://github.com/jyaif/ppl-utils/blob/d32dbec8a171c9bcc0f800dcd864f175c42c34fd/content/levels/simple_level/
 [LuaRocks's style guide]: https://github.com/luarocks/lua-style-guide
 [https://pewpew.live]: https://pewpew.live
 [PewPewLive-MeshExporter]: https://github.com/ModEngineer/PewPewLive-MeshExporter
-[Pewhelp-vscode]: https://github.com/Tasty-Kiwi/Pewhelp-vscode
+[PewPewSnippets]: https://github.com/Tasty-Kiwi/PewPewSnippets
