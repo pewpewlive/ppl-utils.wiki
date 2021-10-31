@@ -1,3 +1,10 @@
+## Follow the spirit of PewPew Live
+
+* Prefer simplicity over complexity.
+* Prefer abstract designs over realist designs.
+* Prefer procedurally generated meshes over manually created meshes.
+* Prefer angular designs instead of curved designs.
+
 ## Gameplay advice
 
 ### Users will try to camp in the corners
