@@ -1,4 +1,4 @@
-## Follow the spirit of PewPew Live
+## General guidelines
 
 * Gameplay is king.
 * Prefer procedurally generated graphics over manually created graphics.
