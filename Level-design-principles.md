@@ -4,7 +4,6 @@
 * Prefer procedurally generated graphics over manually created graphics.
 * Prefer angular designs instead of curved designs.
 * Prefer abstract designs over realistic designs.
-* Polish your levels. Think about how people will look at them in 200 years.
 
 ## Gameplay advice
 
