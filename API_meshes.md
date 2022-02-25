@@ -9,12 +9,12 @@ Example of a file that defines two meshes:
 meshes = {
   { -- A 500x500 square
     vertexes = {{0,0,0}, {500,0,0}, {500,500,0}, {0,500,0}},
-    colors = {0xffffffff, 0xffff00ff, 0xff00ffff, 0xff0000},
+    colors = {0xffffffff, 0xffff00ff, 0xff00ffff, 0xff0000ff},
     segments = {{0,1,2,3,0}}
   },
   { -- A right-angled triangle
     vertexes = {{0,0,0}, {500,0,0}, {0,500,0}},
-    colors = {0xffff00ff, 0xff00ffff, 0xff0000},
+    colors = {0xffff00ff, 0xff00ffff, 0xff0000ff},
     segments = {{0,1,2,0}}
   }
 }
