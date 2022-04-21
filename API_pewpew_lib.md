@@ -14,7 +14,8 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [stop_game()](#void-stop_game)
 * [get_player_inputs(player_index)](#fixedpoint-fixedpoint-fixedpoint-fixedpoint-get_player_inputsint-player_index-)
 * [get_score_of_player(player_index)](#int-get_score_of_playerint-player_index-)
-* [configure_player(player_index, configuration)](#void-configure_playerint-player_index--map-boolean-has_lost--int-shield--fixedpoint-camera_distance--fixedpoint-camera_rotation_x_axis--int-move_joystick_color--int-shoot_joystick_color-configuration-)
+* [configure_player(player_index, configuration)](#void-configure_playerint-player_index--map-boolean-has_lost--int-shield--fixedpoint-camera_x_override--fixedpoint-camera_y_override--fixedpoint-camera_distance--fixedpoint-camera_rotation_x_axis--int-move_joystick_color--int-shoot_joystick_color-configuration-)
+* [configure_player_hud(player_index, configuration)](#void-configure_player_hudint-player_index--map-string-top_left_line-configuration-)
 * [get_player_configuration(player_index)](#map-int-shield--boolean-has_lost-get_player_configurationint-player_index-)
 * [configure_player_ship_weapon(ship_id, configuration)](#void-configure_player_ship_weaponentityid-ship_id--map-int-frequency--int-cannon--int-duration-configuration-)
 * [add_damage_to_player_ship(ship_id, damage)](#void-add_damage_to_player_shipentityid-ship_id--int-damage-)
@@ -57,10 +58,12 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [customizable_entity_set_flipping_meshes(entity_id, file_path, index_0, index_1)](#void-customizable_entity_set_flipping_meshesentityid-entity_id--string-file_path--int-index_0--int-index_1-)
 * [customizable_entity_set_mesh_color(entity_id, color)](#void-customizable_entity_set_mesh_colorentityid-entity_id--int-color-)
 * [customizable_entity_set_string(entity_id, text)](#void-customizable_entity_set_stringentityid-entity_id--string-text-)
+* [customizable_entity_set_mesh_xyz(entity_id, x, y, z)](#void-customizable_entity_set_mesh_xyzentityid-entity_id--fixedpoint-x--fixedpoint-y--fixedpoint-z-)
 * [customizable_entity_set_mesh_z(entity_id, z)](#void-customizable_entity_set_mesh_zentityid-entity_id--fixedpoint-z-)
 * [customizable_entity_set_mesh_scale(entity_id, scale)](#void-customizable_entity_set_mesh_scaleentityid-entity_id--fixedpoint-scale-)
 * [customizable_entity_set_mesh_xyz_scale(entity_id, x_scale, y_scale, z_scale)](#void-customizable_entity_set_mesh_xyz_scaleentityid-entity_id--fixedpoint-x_scale--fixedpoint-y_scale--fixedpoint-z_scale-)
 * [customizable_entity_set_mesh_angle(entity_id, angle, x_axis, y_axis, z_axis)](#void-customizable_entity_set_mesh_angleentityid-entity_id--fixedpoint-angle--fixedpoint-x_axis--fixedpoint-y_axis--fixedpoint-z_axis-)
+* [customizable_entity_skip_mesh_attributes_interpolation(entity_id)](#void-customizable_entity_skip_mesh_attributes_interpolationentityid-entity_id-)
 * [customizable_entity_configure_music_response(entity_id, config)](#void-customizable_entity_configure_music_responseentityid-entity_id--map-int-color_start--int-color_end--fixedpoint-scale_x_start--fixedpoint-scale_x_end--fixedpoint-scale_y_start--fixedpoint-scale_y_end--fixedpoint-scale_z_start--fixedpoint-scale_z_end-config-)
 * [customizable_entity_add_rotation_to_mesh(entity_id, angle, x_axis, y_axis, z_axis)](#void-customizable_entity_add_rotation_to_meshentityid-entity_id--fixedpoint-angle--fixedpoint-x_axis--fixedpoint-y_axis--fixedpoint-z_axis-)
 * [customizable_entity_set_visibility_radius(entity_id, radius)](#void-customizable_entity_set_visibility_radiusentityid-entity_id--fixedpoint-radius-)
@@ -84,6 +87,8 @@ The `pewpew` library contains all the functions for configuring levels and manag
  * CUSTOMIZABLE_ENTITY
  * SHIP
  * BOMB
+ * BAF_BLUE
+ * BAF_RED
 ### MothershipType
  * THREE_CORNERS
  * FOUR_CORNERS
@@ -109,6 +114,11 @@ The `pewpew` library contains all the functions for configuring levels and manag
  * FREQ_2
  * FREQ_1
 ### BombType
+ * FREEZE
+ * REPULSIVE
+ * ATOMIZE
+ * SMALL_ATOMIZE
+### ExplosionType
  * FREEZE
  * REPULSIVE
  * ATOMIZE
@@ -171,10 +181,16 @@ Returns the inputs of the player at the specified `index`. The return values are
 > ```
 ### _int_ get_score_of_player(_int_ `player_index` )
 Returns the score of the player at the specified `player_index`. `player_index` must in the range [0, get_number_of_players() - 1].
-### _void_ configure_player(_int_ `player_index` , _Map_ {_boolean_ has_lost , _int_ shield , _FixedPoint_ camera_distance , _FixedPoint_ camera_rotation_x_axis , _int_ move_joystick_color , _int_ shoot_joystick_color} `configuration` )
+### _void_ configure_player(_int_ `player_index` , _Map_ {_boolean_ has_lost , _int_ shield , _FixedPoint_ camera_x_override , _FixedPoint_ camera_y_override , _FixedPoint_ camera_distance , _FixedPoint_ camera_rotation_x_axis , _int_ move_joystick_color , _int_ shoot_joystick_color} `configuration` )
 Configures the player at the specified `player_index`. `player_index` must in the range [0, get_number_of_players() - 1]. A `camera_distance` less than 0fx makes the camera move away from the ship. `camera_rotation_x_axis` is in radian and rotates along the X axis.
+ To temporarily override the XY position of the camera, set both `camera_x_override` and `camera_y_override`; this will make the camera be interpolated from wherever it was, to that new position.
 > ```lua
 > pewpew.configure_player(0, {shield = 3, camera_distance = 50fx, move_joystick_color = 0xffff00ff})
+> ```
+### _void_ configure_player_hud(_int_ `player_index` , _Map_ {_String_ top_left_line} `configuration` )
+Configures the player's HUD.`player_index` must in the range [0, get_number_of_players() - 1].
+> ```lua
+> pewpew.configure_player_hud(0, {top_left_line = "Hello World"})
 > ```
 ### _Map_ {_int_ shield , _boolean_ has_lost} get_player_configuration(_int_ `player_index` )
 Returns a map containing the configuration of the player at the specified `player_index`.
@@ -322,6 +338,8 @@ Similar to `customizable_entity_set_mesh`, but sets two meshes that will be used
 Sets the color multiplier for the mesh of the customizable entity identified by `id`.
 ### _void_ customizable_entity_set_string(_EntityId_ `entity_id` , _String_ `text` )
 Sets the string to be displayed as part of the mesh of the customizable entity identified by `id`.
+### _void_ customizable_entity_set_mesh_xyz(_EntityId_ `entity_id` , _FixedPoint_ `x` , _FixedPoint_ `y` , _FixedPoint_ `z` )
+Sets the position of the mesh to x,y,z, relative to the center ofthe customizable entity identified by `id`
 ### _void_ customizable_entity_set_mesh_z(_EntityId_ `entity_id` , _FixedPoint_ `z` )
 Sets the height of the mesh of the customizable entity identified by `id`. A `z` greater to 0 makes the mesh be closer, while a `z` less than 0 makes the mesh be further away.
 ### _void_ customizable_entity_set_mesh_scale(_EntityId_ `entity_id` , _FixedPoint_ `scale` )
@@ -334,6 +352,8 @@ Sets the rotation angle of the mesh of the customizable entity identified by `id
 > -- Rotate the entity by 45 degrees along the z_axis
 > pewpew.customizable_entity_set_mesh_angle(entity_id, fmath.tau() / 8fx, 0fx, 0fx, 1fx)
 > ```
+### _void_ customizable_entity_skip_mesh_attributes_interpolation(_EntityId_ `entity_id` )
+Skips the interpolation of the mesh's attributes (x, y, z, scale_x, scale_y, scale_z, rotation).
 ### _void_ customizable_entity_configure_music_response(_EntityId_ `entity_id` , _Map_ {_int_ color_start , _int_ color_end , _FixedPoint_ scale_x_start , _FixedPoint_ scale_x_end , _FixedPoint_ scale_y_start , _FixedPoint_ scale_y_end , _FixedPoint_ scale_z_start , _FixedPoint_ scale_z_end} `config` )
 Configures the way the entity is going to respond to the music.
 > ```lua
