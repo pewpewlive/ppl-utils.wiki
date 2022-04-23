@@ -89,6 +89,8 @@ The `pewpew` library contains all the functions for configuring levels and manag
  * BOMB
  * BAF_BLUE
  * BAF_RED
+ * WARY_MISSILE
+ * UFO_BULLET
 ### MothershipType
  * THREE_CORNERS
  * FOUR_CORNERS
@@ -118,6 +120,11 @@ The `pewpew` library contains all the functions for configuring levels and manag
  * REPULSIVE
  * ATOMIZE
  * SMALL_ATOMIZE
+### BonusType
+ * REINSTANTIATION
+ * SHIELD
+ * SPEED
+ * WEAPON
 ### ExplosionType
  * FREEZE
  * REPULSIVE
