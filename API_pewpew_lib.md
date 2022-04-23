@@ -120,16 +120,6 @@ The `pewpew` library contains all the functions for configuring levels and manag
  * REPULSIVE
  * ATOMIZE
  * SMALL_ATOMIZE
-### BonusType
- * REINSTANTIATION
- * SHIELD
- * SPEED
- * WEAPON
-### ExplosionType
- * FREEZE
- * REPULSIVE
- * ATOMIZE
- * SMALL_ATOMIZE
 ### WeaponType
  * BULLET
  * FREEZE_EXPLOSION
