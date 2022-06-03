@@ -400,4 +400,4 @@ Sets the callback for when the customizable entity identified by `id` collides w
 ### _void_ customizable_entity_start_spawning(_EntityId_ `entity_id` , _int_ `spawning_duration` )
 Makes the customizable entity identified by `id` spawn for a duration of `spawning_duration` game ticks.
 ### _void_ customizable_entity_start_exploding(_EntityId_ `entity_id` , _int_ `explosion_duration` )
-Makes the customizable entity identified by `id` explode for a duration of `explosion_duration` game ticks. After the explosion, the entity is destroyed.
+Makes the customizable entity identified by `id` explode for a duration of `explosion_duration` game ticks. After the explosion, the entity is destroyed. `explosion_duration` must be less than 255. Any scale applied to the entity is also applied to the explosion.
