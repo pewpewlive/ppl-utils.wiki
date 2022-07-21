@@ -32,4 +32,4 @@ indentation to be consistent with the rest of PewPew's codebase.
 [LuaRocks's style guide]: https://github.com/luarocks/lua-style-guide
 [https://pewpew.live]: https://pewpew.live
 [PewPewLive-MeshExporter]: https://github.com/ModEngineer/PewPewLive-MeshExporter
-[PewPew Snippets]: https://github.com/Tasty-Kiwi/PewPewSnippets
+[PewPew Snippets]: https://github.com/pewpewlive/PewPewSnippets
