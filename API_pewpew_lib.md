@@ -23,6 +23,7 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [remove_arrow_from_player_ship(ship_id, arrow_id)](#void-remove_arrow_from_player_shipentityid-ship_id--int-arrow_id-)
 * [make_player_ship_transparent(ship_id, transparency_duration)](#void-make_player_ship_transparententityid-ship_id--int-transparency_duration-)
 * [set_player_ship_speed(ship_id, factor, offset, duration)](#fixedpoint-set_player_ship_speedentityid-ship_id--fixedpoint-factor--fixedpoint-offset--int-duration-)
+* [get_all_entities()](#list-<entityid>-get_all_entities)
 * [get_entities_colliding_with_disk(center_x, center_y, radius)](#list-<entityid>-get_entities_colliding_with_diskfixedpoint-center_x--fixedpoint-center_y--fixedpoint-radius-)
 * [get_entity_count(type)](#int-get_entity_countint-type-)
 * [get_entity_type(entity_id)](#int-get_entity_typeentityid-entity_id-)
@@ -91,6 +92,9 @@ The `pewpew` library contains all the functions for configuring levels and manag
  * BAF_RED
  * WARY_MISSILE
  * UFO_BULLET
+ * PLAYER_BULLET
+ * BOMB_EXPLOSION
+ * PLAYER_EXPLOSION
 ### MothershipType
  * THREE_CORNERS
  * FOUR_CORNERS
@@ -212,6 +216,12 @@ Makes the player ship transparent for `transparency_duration` game ticks.
 ### _FixedPoint_ set_player_ship_speed(_EntityId_ `ship_id` , _FixedPoint_ `factor` , _FixedPoint_ `offset` , _int_ `duration` )
 Sets and returns the **effective speed** of the specified player ship as a function of the **base speed** of the ship. By default, a player ship moves according to its base speed, which is 10 distance units per tick (in the future, different ships may have different base speeds). 
 Assuming the base speed of the ship is S, the new effective speed will be `(factor*S)+offset`. `duration` is the number of ticks during which the effective speed will be applied. Afterwards, the ship's speed reverts to its base speed. If `duration` is negative, the effective speed never reverts to the base speed.
+### _List_ <_EntityId_> get_all_entities()
+Returns the list of the entityIDs of all the entities currently in the level. This includes the various bullets and *all* the custom entities.
+> ```lua
+> local entities = pewpew.get_all_entities()
+> pewpew.print("There are " .. #entities .. " entities in the level")
+> ```
 ### _List_ <_EntityId_> get_entities_colliding_with_disk(_FixedPoint_ `center_x` , _FixedPoint_ `center_y` , _FixedPoint_ `radius` )
 Returns the list of collidable entities (which includes all enemies) that overlap with the given disk.
 > ```lua
