@@ -5,6 +5,7 @@ Example of a manifest file:
 {
   "name":"The name of the level",
   "descriptions":["A short description for your level."],
+  "information":"Information regarding your level. Up to 350 characters long. Can include #ff0000ffcolor!.",
   "entry_point":"level.lua",
   "has_score_leaderboard":true,
   "rank_thresholds_1p":{"bronze":1000, "silver":2000, "gold":3000}
@@ -16,6 +17,7 @@ Manifests are written in JSON. You don't have to bother with learning JSON, you 
 ## Manifest fields
 * `name` is the name of the level. Keep it short (30 char max).
 * `descriptions` is an array of strings! You can put multiple descriptions, but for now only the first string is displayed anywhere.
+* `information` is a string that can be 350 characters long that should contain information relevant to the level.
 * `entry_point` contains the path to the main entry point of the level.
   **Currently it has to be "level.lua"**.
 * `has_score_leaderboard` is a boolean that specifies whether the level should have a score leaderboard. 
