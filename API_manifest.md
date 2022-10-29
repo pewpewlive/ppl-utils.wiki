@@ -1,5 +1,6 @@
 # Manifest files
 
+Manifests are written in JSON.
 Example of a manifest file:
 ```json
 {
@@ -12,12 +13,11 @@ Example of a manifest file:
 }
 ```
 
-Manifests are written in JSON. You don't have to bother with learning JSON, you can get away with just replacing the various values with your own.
 
 ## Manifest fields
 * `name` is the name of the level. Keep it short (30 char max).
-* `descriptions` is an array of strings! You can put multiple descriptions, but for now only the first string is displayed anywhere.
-* `information` is a string that can be 350 characters long that should contain information relevant to the level.
+* `descriptions` is an array of strings. You can put multiple descriptions, but for now only the first string is displayed anywhere.
+* `information` is an optional string that can be 350 characters long that should contain information relevant to the level.
 * `entry_point` contains the path to the main entry point of the level.
   **Currently it has to be "level.lua"**.
 * `has_score_leaderboard` is a boolean that specifies whether the level should have a score leaderboard. 
