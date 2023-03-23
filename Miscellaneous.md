@@ -1,5 +1,9 @@
 This page contains a random bag of technical information concerning PewPew Live.
 
+## The Lua interpreter
+
+PewPew Live uses a fork of Lua 5.3.
+
 ## Version number
 PewPew Live's version numbers consist of 3 parts: MAJOR.MINOR.BUILD
 
