@@ -172,4 +172,4 @@ You should get a screen like this:
 
 **As you can see, the manifest dictated what name my level would show as.**
 
-My tutorial world is at the top of the page, called "Tutorial World". As it should, as that is what I put in the manifest above. You will need to find your level in the list of levels. And there you go! Just go into your level and give it a whirl!
+My tutorial world is at the top of the page, called "Tutorial Level". As it should, as that is what I put in the manifest above. You will need to find your level in the list of levels. And there you go! Just go into your level and give it a whirl!
