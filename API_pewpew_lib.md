@@ -11,6 +11,8 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [add_update_callback(update_callback)](#void-add_update_callbackcallback-update_callback-)
 * [get_number_of_players()](#int-get_number_of_players)
 * [increase_score_of_player(player_index, delta)](#void-increase_score_of_playerint-player_index--int-delta-)
+* [increase_score_streak_of_player(player_index, delta)](#void-increase_score_streak_of_playerint-player_index--int-delta-)
+* [get_score_streak_level(player_index)](#int-get_score_streak_levelint-player_index-)
 * [stop_game()](#void-stop_game)
 * [get_player_inputs(player_index)](#fixedpoint-fixedpoint-fixedpoint-fixedpoint-get_player_inputsint-player_index-)
 * [get_score_of_player(player_index)](#int-get_score_of_playerint-player_index-)
@@ -35,9 +37,13 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [new_baf_red(x, y, angle, speed, lifetime)](#entityid-new_baf_redfixedpoint-x--fixedpoint-y--fixedpoint-angle--fixedpoint-speed--int-lifetime-)
 * [new_baf_blue(x, y, angle, speed, lifetime)](#entityid-new_baf_bluefixedpoint-x--fixedpoint-y--fixedpoint-angle--fixedpoint-speed--int-lifetime-)
 * [new_bomb(x, y, type)](#entityid-new_bombfixedpoint-x--fixedpoint-y--int-type-)
+* [new_bonus(x, y, type, config)](#entityid-new_bonusfixedpoint-x--fixedpoint-y--int-type--map-int-box_duration--int-cannon--int-frequency--int-weapon_duration--int-number_of_shields--fixedpoint-speed_factor--fixedpoint-speed_offset--int-speed_duration--callback-taken_callback-config-)
+* [new_crowder(x, y)](#entityid-new_crowderfixedpoint-x--fixedpoint-y-)
+* [new_floating_message(x, y, str, config)](#entityid-new_floating_messagefixedpoint-x--fixedpoint-y--string-str--map-fixedpoint-scale--int-ticks_before_fade-config-)
 * [new_customizable_entity(x, y)](#entityid-new_customizable_entityfixedpoint-x--fixedpoint-y-)
 * [new_inertiac(x, y, acceleration, angle)](#entityid-new_inertiacfixedpoint-x--fixedpoint-y--fixedpoint-acceleration--fixedpoint-angle-)
 * [new_mothership(x, y, type, angle)](#entityid-new_mothershipfixedpoint-x--fixedpoint-y--int-type--fixedpoint-angle-)
+* [new_pointonium(x, y, value)](#entityid-new_pointoniumfixedpoint-x--fixedpoint-y--int-value-)
 * [new_player_ship(x, y, player_index)](#entityid-new_player_shipfixedpoint-x--fixedpoint-y--int-player_index-)
 * [new_player_bullet(x, y, angle, player_index)](#entityid-new_player_bulletfixedpoint-x--fixedpoint-y--fixedpoint-angle--int-player_index-)
 * [new_rolling_cube(x, y)](#entityid-new_rolling_cubefixedpoint-x--fixedpoint-y-)
@@ -124,6 +130,7 @@ The `pewpew` library contains all the functions for configuring levels and manag
  * REPULSIVE
  * ATOMIZE
  * SMALL_ATOMIZE
+ * SMALL_FREEZE
 ### WeaponType
  * BULLET
  * FREEZE_EXPLOSION
@@ -173,6 +180,10 @@ Adds a callback that will be updated at each game tick.
 Returns the number of players in the game.
 ### _void_ increase_score_of_player(_int_ `player_index` , _int_ `delta` )
 Increases the score of the player at the specified `player_index` by an amount of `delta`. `player_index` must in the range [0, get_number_of_players() - 1]. Note that `delta` can be negative.
+### _void_ increase_score_streak_of_player(_int_ `player_index` , _int_ `delta` )
+Increases the score streak counter of the player at the specified `player_index` by an amount of `delta`. This counter is used to determine at which level of score streak the player is at. In turn, the score streak level is used to determine how much pointonium is given. Typically the score streak counter should be increased when an enemy is destroyed with the same score that the enemy provide. `player_index` must in the range [0, get_number_of_players() - 1]. Note that `delta` can be negative.
+### _int_ get_score_streak_level(_int_ `player_index` )
+Returns a number between 0 and 3. 0 is the lowest score streak (no pointonium is given), while 3 is the highest (3 pointoniums is usually given)
 ### _void_ stop_game()
 Ends the current game.
 ### _FixedPoint_, _FixedPoint_, _FixedPoint_, _FixedPoint_ get_player_inputs(_int_ `player_index` )
@@ -270,6 +281,25 @@ Creates a new Bomb at the location `x`,`y`, and returns its entityId.
 > ```lua
 > pewpew.new_bomb(10fx, 10fx, pewpew.BombType.SMALL_ATOMIZE)
 > ```
+### _EntityId_ new_bonus(_FixedPoint_ `x` , _FixedPoint_ `y` , _int_ `type` , _Map_ {_int_ box_duration , _int_ cannon , _int_ frequency , _int_ weapon_duration , _int_ number_of_shields , _FixedPoint_ speed_factor , _FixedPoint_ speed_offset , _int_ speed_duration , _Callback_ taken_callback} `config` )
+Creates a new Bonus at the location `x`,`y` of the type `type`, and returns its entityId.
+ For shield bonuses, the option `number_of_shields` determines how many shields are given out. 
+For weapon bonuses, the options `cannon`, `frequency`, `weapon_duration` have the same meaning as in `pewpew.configure_player_ship_weapon`. 
+For speed bonuses, the options `speed_factor`, `speed_offset`,and `speed_duration` have the same meaning as in `set_player_speed`. `taken_callback` is called when the bonus is taken, and is mandatory for the reinstantiation bonus. The callback receives as arguments the entity id of the bonus, the player id, and the ship's entity id.
+ The default box duration is 400 ticks.
+> ```lua
+> pewpew.new_bonus(10fx, 10fx, pewpew.BonusType.SHOOT, {})
+> pewpew.new_bonus(10fx, 10fx, pewpew.BonusType.SHIELD, {number_of_shields = 3})
+> ```
+### _EntityId_ new_crowder(_FixedPoint_ `x` , _FixedPoint_ `y` )
+Creates a new Crowder at the location `x`,`y`, and returns its entityId.
+### _EntityId_ new_floating_message(_FixedPoint_ `x` , _FixedPoint_ `y` , _String_ `str` , _Map_ {_FixedPoint_ scale , _int_ ticks_before_fade} `config` )
+Creates a new floating message at the location `x`,`y`, with `str` as the message. The scale is a number that determines how large the  message will be. `1` is the default scale. `ticks_before_fade` determines how many ticks occur before the message starts to fade out. 
+If not specified, `scale` is 1 and `ticks_before_fade` is 30.
+ Returns the floating message's entityId.
+> ```lua
+> pewpew.new_floating_message(10fx, 10fx, "hello", {scale = 2fx, ticks_before_fade = 60})
+> ```
 ### _EntityId_ new_customizable_entity(_FixedPoint_ `x` , _FixedPoint_ `y` )
 Creates a new customizable entity at the location `x`,`y`, and returns its entityId.
 ### _EntityId_ new_inertiac(_FixedPoint_ `x` , _FixedPoint_ `y` , _FixedPoint_ `acceleration` , _FixedPoint_ `angle` )
@@ -279,6 +309,8 @@ Creates a new Mothership at the location `x`,`y`, and returns its entityId.
 > ```lua
 > pewpew.new_mothership(50fx, 50fx, pewpew.MothershipType.THREE_CORNERS, fmath.tau() / 4fx)
 > ```
+### _EntityId_ new_pointonium(_FixedPoint_ `x` , _FixedPoint_ `y` , _int_ `value` )
+Creates a new Pointonium at the location `x`,`y`. Value must be 64, 128, or 256.
 ### _EntityId_ new_player_ship(_FixedPoint_ `x` , _FixedPoint_ `y` , _int_ `player_index` )
 Creates a new Player Ship at the location `x`,`y` for the player identified by `player_index`, and returns its entityId.
 ### _EntityId_ new_player_bullet(_FixedPoint_ `x` , _FixedPoint_ `y` , _FixedPoint_ `angle` , _int_ `player_index` )
