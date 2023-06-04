@@ -131,6 +131,11 @@ The `pewpew` library contains all the functions for configuring levels and manag
  * ATOMIZE
  * SMALL_ATOMIZE
  * SMALL_FREEZE
+### BonusType
+ * REINSTANTIATION
+ * SHIELD
+ * SPEED
+ * WEAPON
 ### WeaponType
  * BULLET
  * FREEZE_EXPLOSION
@@ -288,7 +293,7 @@ For weapon bonuses, the options `cannon`, `frequency`, `weapon_duration` have th
 For speed bonuses, the options `speed_factor`, `speed_offset`,and `speed_duration` have the same meaning as in `set_player_speed`. `taken_callback` is called when the bonus is taken, and is mandatory for the reinstantiation bonus. The callback receives as arguments the entity id of the bonus, the player id, and the ship's entity id.
  The default box duration is 400 ticks.
 > ```lua
-> pewpew.new_bonus(10fx, 10fx, pewpew.BonusType.SHOOT, {})
+> pewpew.new_bonus(10fx, 10fx, pewpew.BonusType.WEAPON, {cannon = pewpew.CannonType.TIC_TOC, frequency = pewpew.CannonFrequency.FREQ_5, weapon_duration = 100})
 > pewpew.new_bonus(10fx, 10fx, pewpew.BonusType.SHIELD, {number_of_shields = 3})
 > ```
 ### _EntityId_ new_crowder(_FixedPoint_ `x` , _FixedPoint_ `y` )
