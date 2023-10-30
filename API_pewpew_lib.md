@@ -33,13 +33,14 @@ The `pewpew` library contains all the functions for configuring levels and manag
 * [play_sound(sound_path, index, x, y)](#void-play_soundstring-sound_path--int-index--fixedpoint-x--fixedpoint-y-)
 * [create_explosion(x, y, color, scale, particle_count)](#void-create_explosionfixedpoint-x--fixedpoint-y--int-color--fixedpoint-scale--int-particle_count-)
 * [new_asteroid(x, y)](#entityid-new_asteroidfixedpoint-x--fixedpoint-y-)
+* [new_asteroid_with_size(x, y, size)](#entityid-new_asteroid_with_sizefixedpoint-x--fixedpoint-y--int-size-)
 * [new_baf(x, y, angle, speed, lifetime)](#entityid-new_baffixedpoint-x--fixedpoint-y--fixedpoint-angle--fixedpoint-speed--int-lifetime-)
 * [new_baf_red(x, y, angle, speed, lifetime)](#entityid-new_baf_redfixedpoint-x--fixedpoint-y--fixedpoint-angle--fixedpoint-speed--int-lifetime-)
 * [new_baf_blue(x, y, angle, speed, lifetime)](#entityid-new_baf_bluefixedpoint-x--fixedpoint-y--fixedpoint-angle--fixedpoint-speed--int-lifetime-)
 * [new_bomb(x, y, type)](#entityid-new_bombfixedpoint-x--fixedpoint-y--int-type-)
 * [new_bonus(x, y, type, config)](#entityid-new_bonusfixedpoint-x--fixedpoint-y--int-type--map-int-box_duration--int-cannon--int-frequency--int-weapon_duration--int-number_of_shields--fixedpoint-speed_factor--fixedpoint-speed_offset--int-speed_duration--callback-taken_callback-config-)
 * [new_crowder(x, y)](#entityid-new_crowderfixedpoint-x--fixedpoint-y-)
-* [new_floating_message(x, y, str, config)](#entityid-new_floating_messagefixedpoint-x--fixedpoint-y--string-str--map-fixedpoint-scale--int-ticks_before_fade-config-)
+* [new_floating_message(x, y, str, config)](#entityid-new_floating_messagefixedpoint-x--fixedpoint-y--string-str--map-fixedpoint-scale--int-ticks_before_fade--boolean-is_optional-config-)
 * [new_customizable_entity(x, y)](#entityid-new_customizable_entityfixedpoint-x--fixedpoint-y-)
 * [new_inertiac(x, y, acceleration, angle)](#entityid-new_inertiacfixedpoint-x--fixedpoint-y--fixedpoint-acceleration--fixedpoint-angle-)
 * [new_mothership(x, y, type, angle)](#entityid-new_mothershipfixedpoint-x--fixedpoint-y--int-type--fixedpoint-angle-)
@@ -101,6 +102,10 @@ The `pewpew` library contains all the functions for configuring levels and manag
  * PLAYER_BULLET
  * BOMB_EXPLOSION
  * PLAYER_EXPLOSION
+ * BONUS
+ * FLOATING_MESSAGE
+ * POINTONIUM
+ * BONUS_IMPLOSION
 ### MothershipType
  * THREE_CORNERS
  * FOUR_CORNERS
@@ -141,6 +146,11 @@ The `pewpew` library contains all the functions for configuring levels and manag
  * FREEZE_EXPLOSION
  * REPULSIVE_EXPLOSION
  * ATOMIZE_EXPLOSION
+### AsteroidSize
+ * SMALL
+ * MEDIUM
+ * LARGE
+ * VERY_LARGE
 ## functions
 ### _void_ print(_String_ `str` )
 Prints `str` in the console for debugging.
@@ -275,6 +285,8 @@ Creates an explosion of particles at the location `x`,`y`. `color` specifies the
 > ```
 ### _EntityId_ new_asteroid(_FixedPoint_ `x` , _FixedPoint_ `y` )
 Creates a new Asteroid at the location `x`,`y` and returns its entityId.
+### _EntityId_ new_asteroid_with_size(_FixedPoint_ `x` , _FixedPoint_ `y` , _int_ `size` )
+Creates a new Asteroid at the location `x`,`y` with an AsteroidSize given by `size` and returns its entityId.
 ### _EntityId_ new_baf(_FixedPoint_ `x` , _FixedPoint_ `y` , _FixedPoint_ `angle` , _FixedPoint_ `speed` , _int_ `lifetime` )
 Creates a new BAF at the location `x`,`y`, and returns its entityId. `angle` specifies the angle at which the BAF will move. `speed` specifies the maximum speed it will reach. `lifetime` indicates the number of game ticks after which the BAF is destroyed the next time it hits a wall. Specify a negative `lifetime` to create a BAF that lives forever.
 ### _EntityId_ new_baf_red(_FixedPoint_ `x` , _FixedPoint_ `y` , _FixedPoint_ `angle` , _FixedPoint_ `speed` , _int_ `lifetime` )
@@ -298,12 +310,12 @@ For speed bonuses, the options `speed_factor`, `speed_offset`,and `speed_duratio
 > ```
 ### _EntityId_ new_crowder(_FixedPoint_ `x` , _FixedPoint_ `y` )
 Creates a new Crowder at the location `x`,`y`, and returns its entityId.
-### _EntityId_ new_floating_message(_FixedPoint_ `x` , _FixedPoint_ `y` , _String_ `str` , _Map_ {_FixedPoint_ scale , _int_ ticks_before_fade} `config` )
-Creates a new floating message at the location `x`,`y`, with `str` as the message. The scale is a number that determines how large the  message will be. `1` is the default scale. `ticks_before_fade` determines how many ticks occur before the message starts to fade out. 
-If not specified, `scale` is 1 and `ticks_before_fade` is 30.
+### _EntityId_ new_floating_message(_FixedPoint_ `x` , _FixedPoint_ `y` , _String_ `str` , _Map_ {_FixedPoint_ scale , _int_ ticks_before_fade , _boolean_ is_optional} `config` )
+Creates a new floating message at the location `x`,`y`, with `str` as the message. The scale is a number that determines how large the  message will be. `1` is the default scale. `ticks_before_fade` determines how many ticks occur before the message starts to fade out. `is_optional` can be used to tell the game if the message can be hidden depending on the user's UI settings.
+If not specified, `scale` is 1, `ticks_before_fade` is 30 and `is_optional` is `false`.
  Returns the floating message's entityId.
 > ```lua
-> pewpew.new_floating_message(10fx, 10fx, "hello", {scale = 2fx, ticks_before_fade = 60})
+> pewpew.new_floating_message(10fx, 10fx, "hello", {scale = 2fx, ticks_before_fade = 60, is_optional = true})
 > ```
 ### _EntityId_ new_customizable_entity(_FixedPoint_ `x` , _FixedPoint_ `y` )
 Creates a new customizable entity at the location `x`,`y`, and returns its entityId.
@@ -363,7 +375,7 @@ Sets a callback that will be called at every tick as long as the entity identifi
 ### _void_ entity_destroy(_EntityId_ `entity_id` )
 Makes the entity identified by `id` immediately disappear forever.
 ### _boolean_ entity_react_to_weapon(_EntityId_ `entity_id` , _Map_ {_int_ type , _FixedPoint_ x , _FixedPoint_ y , _int_ player_index} `weapon` )
-Makes the entity identified by `id` react to the weapon described in `weapon_description`. Returns whether the entity reacted to the weapon. The returned value is typically used to decide whether the weapon should continue to exist or not. In the case of an explosion, `x` and `y` should store the origin of the explosion. In the case of a bullet, `x` and `y` should store the vector of the bullet.
+Makes the entity identified by `id` react to the weapon described in `weapon_description`. Returns whether the entity reacted to the weapon. The returned value is typically used to decide whether the weapon should continue to exist or not. In the case of an explosion, `x` and `y` should store the origin of the explosion. In the case of a bullet, `x` and `y` should store the vector of the bullet. The player identified by `player_index` will be assigned points. If `player_index` is invalid, no player will be assigned points.
 ### _void_ customizable_entity_set_position_interpolation(_EntityId_ `entity_id` , _boolean_ `enable` )
 Sets whether the position of the mesh wil be interpolated when rendering. In general, this should be set to true if the entity will be moving smoothly.
 ### _void_ customizable_entity_set_mesh(_EntityId_ `entity_id` , _String_ `file_path` , _int_ `index` )
