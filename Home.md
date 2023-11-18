@@ -24,8 +24,9 @@ indentation to be consistent with the rest of PewPew's codebase.
 
 # Helpful tools and utilities
 
+* [PewPew Snippets] is an essential Visual Studio Code extension that offers autocompletion and useful code snippets for creating levels.
 * [PewPewLive-MeshExporter] is a Blender plugin for converting scenes into PewPew Live 3D meshes.
-* [PewPew Snippets] is a Visual Studio Code extension that has useful code snippets for level creation.
+* [PPLAF] is an opinionated Lua framework for creating advanced level.
 
 [Discord]: https://pewpew.live/discord
 [simple_level]: https://github.com/jyaif/ppl-utils/blob/d32dbec8a171c9bcc0f800dcd864f175c42c34fd/content/levels/simple_level/
@@ -33,3 +34,4 @@ indentation to be consistent with the rest of PewPew's codebase.
 [https://pewpew.live]: https://pewpew.live
 [PewPewLive-MeshExporter]: https://github.com/ModEngineer/PewPewLive-MeshExporter
 [PewPew Snippets]: https://meshstudio.pewpew.live/pps/
+[PPLAF]: https://github.com/glebi574/PPLAF/
