@@ -28,7 +28,7 @@ If you need a basic `manifest.json`, here is a template you can use.
 ```
 
 ### Getting started
-Now that we have a level base, we can start making our mesh and entity. If at any point you face a problem, try following the steps again, or check the final `.lua` files.
+Now that we have a level base, we can start making our mesh and entity. If at any point you face a problem, try following the steps again, or check the [final `.lua` files](https://github.com/pewpewlive/ppl-utils/tree/master/content/levels/sample_animation).
 
 #### Making the mesh
 Open `graphics.lua` (or your mesh file) and start by writing the following:
@@ -97,7 +97,7 @@ Run `ppl-utils.exe` and open your level at http://localhost:9000/pewpew.html
 You should see the following:
 ![Initial mesh](https://github.com/pewpewlive/ppl-utils/assets/42890752/10aa6ab4-46cb-4798-b8f8-a72435d42b32)
 
-If you don't, you might have made a mistake somewhere! Check the steps to make the mesh again and check for mistakes, or check the final `.lua` mesh file. 
+If you don't, you might have made a mistake somewhere! Check the steps to make the mesh again and check for mistakes.
 
 ### Animating the mesh
 Let's get into animating our mesh! For this tutorial, we will have the outer hexagon rotating clockwise and the inner hexagon counterclockwise.
