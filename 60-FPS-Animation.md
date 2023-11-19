@@ -152,7 +152,7 @@ And add a new line below it like so:
 local y2, x2 = math.sincos(angle + angle_offset)
 ```
 
-We will use `x2` and `y2` for the inner hexagon. To do this, replace the `x * small_radius` and `y2 * small_radius` coordinates for the inner hexagon with `x2 * small_radius` and `y2 * small_radius` respectively.
+We will use `x2` and `y2` for the inner hexagon. To do this, replace the `x * small_radius` and `y * small_radius` coordinates for the inner hexagon with `x2 * small_radius` and `y2 * small_radius` respectively.
 
 We now have 60 frames of meshes that we can use to animate our entity. To do this, we need to use an index which will increase every tick, and use that to set the entity's mesh. This can be done like so:
 In `level.lua`, replace the second line with this code:
