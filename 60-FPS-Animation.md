@@ -23,7 +23,7 @@ If you need a basic `manifest.json`, here is a template you can use.
   "name": "60 FPS",
   "descriptions": ["Amazing"],
   "entry_point": "level.lua",
-  "has_score_leaderboard": false,
+  "has_score_leaderboard": false
 }
 ```
 
