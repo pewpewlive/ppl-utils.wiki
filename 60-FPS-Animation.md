@@ -236,3 +236,7 @@ What does this exactly do? When we set flipping meshes of an entity, that entity
 https://github.com/WinterNox/Tutorial/assets/121163909/ababfbc7-bf3f-425c-a657-15681f15db8c
 
 Congratulations! You have successfully made an animation that runs at 60 frames per second. I hope that you were able to understand this fairly well. Now, experiment with your code and make creative animations.
+
+
+
+#### Tutorial created by [WinterNox](https://github.com/WinterNox)
