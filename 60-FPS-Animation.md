@@ -1,4 +1,4 @@
-#### Tutorial created by [WinterNox](https://github.com/WinterNox)
+#### Tutorial created by [WinterNox](https://github.com/WinterNox). Check out the YouTube Video for this tutorial https://youtu.be/145kDy9nr3E
 
 ### Mesh animations
 Mesh animations in PewPew Live are achieved by iterating through multiple meshes that are slightly different from each other. The meshes are usually stored in a single file and are made procedurally.
@@ -240,4 +240,4 @@ Congratulations! You have successfully made an animation that runs at 60 frames 
 
 
 
-#### Tutorial created by [WinterNox](https://github.com/WinterNox)
+#### Tutorial created by [WinterNox](https://github.com/WinterNox). Check out the YouTube Video for this tutorial https://youtu.be/145kDy9nr3E
