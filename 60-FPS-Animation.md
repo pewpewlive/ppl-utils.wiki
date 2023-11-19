@@ -159,8 +159,6 @@ In `level.lua`, replace the second line with this code:
 ```lua
 local mesh_index = 0
 pewpew.entity_set_update_callback(id, function()
-  mesh_index = mesh_index + 1
-
   -- We have 60 frames out of 61 total frames. The last frame is equal to the first one and is unused.
   -- The index of the 60th frame is 59. (Although we are using lua, mesh and sound indexes start from 0 in PewPew Lib API.)
   -- Loop when we have exceeded past the last frame.
@@ -169,6 +167,7 @@ pewpew.entity_set_update_callback(id, function()
   end
 
   pewpew.customizable_entity_set_mesh(id, "/dynamic/graphics.lua", mesh_index)
+  mesh_index = mesh_index + 1
 end)
 ```
 
