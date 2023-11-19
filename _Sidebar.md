@@ -5,6 +5,9 @@ Lua Programming Guides
 - [[Intermediate]]
 - [[Advanced]]
 
+Other Guides
+- [[60 FPS Animation]]
+
 Files information
 - [Manifest files](API_manifest)
 - [Mesh files](API_meshes)
