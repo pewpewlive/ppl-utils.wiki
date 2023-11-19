@@ -1,3 +1,5 @@
+#### Tutorial created by [WinterNox](https://github.com/WinterNox)
+
 ### Mesh animations
 Mesh animations in PewPew Live are achieved by iterating through multiple meshes that are slightly different from each other. The meshes are usually stored in a single file and are made procedurally.
 
