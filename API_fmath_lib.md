@@ -34,6 +34,6 @@ Returns a fixedpoint value with the integral part of `value`, and no fractional 
 ### _FixedPoint_, _FixedPoint_ sincos(_FixedPoint_ `angle` )
 Returns the sinus and cosinus of `angle`. `angle` is in radian.
 ### _FixedPoint_ atan2(_FixedPoint_ `y` , _FixedPoint_ `x` )
-Returns the principal value of the arc tangent of y/x. Returns a value in the range [0, 2π].
+Returns the principal value of the arc tangent of y/x. Returns a value in the range [0, 2π[.
 ### _FixedPoint_ tau()
 Returns τ (aka 2π).
