@@ -1,4 +1,4 @@
-[**NEW DOCS**](https://pewpewlive.github.io/ppl-docs/)
+# [NEW DOCS](https://pewpewlive.github.io/ppl-docs/)
 
 [**HOME**](Home)
 
