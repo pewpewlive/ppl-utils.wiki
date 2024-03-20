@@ -1,3 +1,5 @@
+[**NEW DOCS**](https://pewpewlive.github.io/ppl-docs/)
+
 [**HOME**](Home)
 
 Lua Programming Guides
