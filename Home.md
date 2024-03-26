@@ -1,3 +1,6 @@
+# Notice
+This wiki is now outdated. Please refer to the new [PPL Docs website](https://pewpewlive.github.io/ppl-docs/).
+
 This community-maintained wiki holds the resources useful for creating custom levels for PewPew Live.
 
 Levels are created by writing Lua code. If you are new to programming or new to Lua, a good first step is to start with the [[Beginner]] guide.
