@@ -1,5 +1,5 @@
 # Notice
-This wiki is now outdated. Please refer to the new [PPL Docs website](https://pewpewlive.github.io/ppl-docs/).
+This wiki is now outdated and will be deleted soon. Please refer to the new [PPL Docs website](https://pewpewlive.github.io/ppl-docs/).
 
 ---
 
