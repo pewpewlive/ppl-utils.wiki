@@ -1,4 +1,7 @@
-# [NEW DOCS](https://pewpewlive.github.io/ppl-docs/)
+# Notice
+This wiki is now outdated and will be deleted soon. Please refer to the new [PPL Docs website](https://pewpewlive.github.io/ppl-docs/).
+
+---
 
 [**HOME**](Home)
 
